@@ -2,10 +2,14 @@ package enchantmentcontrol.enchantment;
 
 import enchantmentcontrol.Tags;
 import enchantmentcontrol.config.ConfigHandler;
+import enchantmentcontrol.core.EnchantmentDummy;
+import enchantmentcontrol.util.EnchantmentInfo;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnumEnchantmentType;
 import net.minecraft.inventory.EntityEquipmentSlot;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.event.RegistryEvent;
+import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 /**
@@ -20,6 +24,17 @@ public class ModEnchantments {
     public static void onEnchantmentRegistry(RegistryEvent.Register<Enchantment> event) {
         if (ConfigHandler.enchantments.swiftSneak.enabled) event.getRegistry().register(SWIFT_SNEAK);
         if (ConfigHandler.enchantments.soulSpeed.enabled) event.getRegistry().register(SOUL_SPEED);
+    }
+
+    //lowest so all other mods already registered their enchantments
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onEnchantmentRegistryLate(RegistryEvent.Register<Enchantment> event) {
+        if (!ConfigHandler.dev.shouldCreateEnchantments) return;
+        for (EnchantmentInfo info : EnchantmentInfo.getAll()) {
+            if (event.getRegistry().containsKey(new ResourceLocation(info.id))) continue;
+            Tags.LOGGER.info("Registering Custom Enchantment {}", info.id);
+            event.getRegistry().register(new EnchantmentDummy(info));
+        }
     }
 
     private static class BackportedEnchantment extends Enchantment {

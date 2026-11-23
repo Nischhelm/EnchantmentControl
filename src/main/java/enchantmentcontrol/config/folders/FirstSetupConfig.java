@@ -97,6 +97,16 @@ public class FirstSetupConfig {
     @Order(5)
     public boolean importEnchantmentsControl = true;
 
+    @Config.Comment({
+            "Property jsons for enchantments found in /config/enchantmentcontrol/enchantments/... that are unknown in game will be created and filled with the given properties.",
+            "Unset rarity defaults to COMMON, type to ALL and slots to all slots. Everything else uses the vanilla Enchantment defaults.",
+            "Translation key for the name is enchantment.modid.enchid, which can be set via names.txt or a resource pack."
+    })
+    @Config.Name("Should create unknown Enchantments")
+    @Config.RequiresMcRestart
+    @Order(6)
+    public boolean shouldCreateEnchantments = false;
+
     @MixinConfig(name = Tags.MODID)
     public static class RegistryRemapConfig {
         @Config.Comment("Enable if you want to remap enchantment ids (numerical or name). Warning: See Warnings in \"Enchantment Id Remaps\" and \"Enchantment Numeric Id Remaps\"")
