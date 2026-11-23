@@ -3,6 +3,7 @@ package enchantmentcontrol.bloodanvil;
 import enchantmentcontrol.Tags;
 import net.minecraft.block.BlockFalling;
 import net.minecraft.block.BlockHorizontal;
+import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyDirection;
 import net.minecraft.block.state.BlockFaceShape;
@@ -37,6 +38,9 @@ public class BlockBloodAnvil extends BlockFalling {
         this.setTranslationKey("blood_anvil");
         this.setDefaultState(this.blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH));
 
+        this.setSoundType(SoundType.ANVIL);
+        this.setHardness(5.0F);
+        this.setResistance(2000.0F);
         this.setLightOpacity(0);
         this.setCreativeTab(CreativeTabs.DECORATIONS);
     }
