@@ -84,6 +84,8 @@ public class ECConfig {
     public static final ForgeConfigSpec.BooleanValue RANDOM_IS_WHITELIST;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> DISABLED_ENCHANTMENTS;
 
+    public static final ForgeConfigSpec.BooleanValue INFINITY_NO_ARROW;
+
     public static final ForgeConfigSpec.BooleanValue JEI_ENABLED;
     public static final ForgeConfigSpec.BooleanValue JEI_RARITY;
     public static final ForgeConfigSpec.BooleanValue JEI_INCOMPATIBLE;
@@ -442,6 +444,11 @@ public class ECConfig {
         toggle(b, MixinToggle.FIX_LEVEL_DISPLAY,
                 "Displays enchantment levels without a lang entry (vanilla only has 1-10) as numbers, instead of \"enchantment.level.11\".",
                 "Levels with a lang entry keep using it, so resource packs can still change them");
+        INFINITY_NO_ARROW = b.comment(
+                "Allows to draw bows enchanted with Infinity without having any arrows in the inventory.",
+                "Vanilla Infinity already shoots without consuming arrows, but still requires one to be in the inventory to start drawing the bow.",
+                "Note: only affects vanilla bows and modded bows that fire Forge's ArrowNockEvent"
+        ).define("infinityNeedsNoArrow", true);
         b.pop();
 
         b.comment("Mod compatibility").push("compat");

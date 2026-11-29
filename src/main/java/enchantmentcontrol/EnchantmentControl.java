@@ -14,6 +14,7 @@ import enchantmentcontrol.enchantment.JsonEnchantment;
 import enchantmentcontrol.util.EnchantmentInfo;
 import enchantmentcontrol.handler.AnvilUseTooltipHandler;
 import enchantmentcontrol.handler.EnchantCountTooltipHandler;
+import enchantmentcontrol.handler.InfinityHandler;
 import net.minecraft.core.registries.Registries;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
@@ -48,6 +49,8 @@ public class EnchantmentControl {
 
         // registries need to match between client and server, so this can't be changed without a restart
         if (EarlyConfig.getBoolean(BloodAnvil.ENABLED_PATH, true)) BloodAnvil.register(modBus);
+
+        MinecraftForge.EVENT_BUS.addListener(InfinityHandler::onArrowNock);
 
         if (FMLEnvironment.dist == Dist.CLIENT)
         {
