@@ -5,6 +5,7 @@ import com.electronwill.nightconfig.core.UnmodifiableConfig;
 import com.electronwill.nightconfig.toml.TomlFormat;
 import enchantmentcontrol.config.provider.BlacklistConfigProvider;
 import enchantmentcontrol.config.provider.IncompatibleConfigProvider;
+import enchantmentcontrol.config.provider.IdRemapProvider;
 import enchantmentcontrol.config.provider.ItemTypeConfigProvider;
 import enchantmentcontrol.config.provider.MobTypeConfigProvider;
 import enchantmentcontrol.util.AnvilCostUtil;
@@ -88,6 +89,7 @@ public class ECConfig {
 
     public static final ForgeConfigSpec.BooleanValue INFINITY_NO_ARROW;
     public static final ForgeConfigSpec.ConfigValue<UnmodifiableConfig> MOB_TYPES;
+    public static final ForgeConfigSpec.ConfigValue<UnmodifiableConfig> ID_REMAPS;
 
     public static final ForgeConfigSpec.BooleanValue JEI_ENABLED;
     public static final ForgeConfigSpec.BooleanValue JEI_RARITY;
@@ -484,6 +486,11 @@ public class ECConfig {
                 "  CLASS: matches entities that have one of the given classes in their java inheritance hierarchy",
                 "  TAG: matches entities with one of the given entity type tags"
         ).define(List.of("mobTypes"), ECConfig::newTable, o -> o instanceof UnmodifiableConfig);
+        ID_REMAPS = b.comment(
+                "Enchantments on items with the old id get read as the enchantment with the new id, for example after replacing a mod.",
+                "Once such an item is changed (for example in the anvil), it gets saved with the new id.",
+                "Pattern: \"oldmod:enchid\" = \"newmod:enchid\""
+        ).define(List.of("idRemaps"), ECConfig::newTable, o -> o instanceof UnmodifiableConfig);
         b.pop();
 
         b.comment("Mod compatibility").push("compat");
@@ -541,8 +548,16 @@ public class ECConfig {
         BlacklistConfigProvider.reload();
         UniversalRepairUtil.reload();
         MobTypeConfigProvider.reload();
+        IdRemapProvider.reload();
     }
 
+    /** Reads a config table of name -> string */
+    public static Map<String, String> readStringTable(UnmodifiableConfig table) {
+        Map<String, String> out = new LinkedHashMap<>();
+        for (UnmodifiableConfig.Entry entry : table.entrySet())
+            if (entry.getValue() != null) out.put(entry.getKey(), entry.getValue().toString());
+        return out;
+    }
 
     public static Config newTable() {
         return TomlFormat.newConfig(LinkedHashMap::new);

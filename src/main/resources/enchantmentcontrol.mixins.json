@@ -34,6 +34,7 @@
     "rarity.AnvilMenuMixin_CustomRarity",
     "rarity.EnchantmentRarityMixin",
     "various.EnchantRandomlyFunctionMixin_SkipUnknown",
+    "various.EnchantmentHelperMixin_IdRemap",
     "various.EnchantmentMixin_LevelDisplay",
     "various.ItemStackMixin_FirstEnchantUnderlined",
     "various.LivingEntityMixin_MobType"

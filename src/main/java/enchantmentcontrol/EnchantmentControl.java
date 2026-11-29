@@ -8,6 +8,7 @@ import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoConfigReade
 import enchantmentcontrol.config.provider.BlacklistConfigProvider;
 import enchantmentcontrol.config.provider.IncompatibleConfigProvider;
 import enchantmentcontrol.config.LangOverrides;
+import enchantmentcontrol.config.provider.IdRemapProvider;
 import enchantmentcontrol.config.provider.ItemTypeConfigProvider;
 import enchantmentcontrol.config.provider.MobTypeConfigProvider;
 import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoInferrerWriter;
@@ -106,6 +107,7 @@ public class EnchantmentControl {
             ItemTypeConfigProvider.reload();
             BlacklistConfigProvider.reload();
             MobTypeConfigProvider.reload();
+            IdRemapProvider.reload();
             if (FMLEnvironment.dist == Dist.CLIENT) LangOverrides.writeTemplates();
 
             ECConfig.SPEC.save();
