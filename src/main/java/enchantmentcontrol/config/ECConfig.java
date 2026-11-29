@@ -212,7 +212,8 @@ public class ECConfig {
         ).define(List.of("customTypes"), ECConfig::newTable, o -> o instanceof UnmodifiableConfig);
         CREATIVE_SKIPS_ITEM_CHECK = toggle(b, MixinToggle.CREATIVE_SKIPS_ITEM_CHECK, CreativeOption.NONE,
                 "Whether creative mode ignores the item check (any enchantment on any item) in the ANVIL, the /enchant command (CMD), BOTH or NONE",
-                "Vanilla: ANVIL");
+                "Vanilla: ANVIL",
+                "The anvil part does nothing with Easy Anvils");
 
         b.comment(
                 "Whenever enchantments are checked against items to possibly apply the enchantment, the rules in here are checked, to a modifiably varying degree.",
@@ -297,7 +298,10 @@ public class ECConfig {
         ).defineListAllowEmpty(List.of("disabled"), ArrayList::new, o -> o instanceof String);
         b.pop();
 
-        b.comment("Options for anvil mechanics").push("anvil");
+        b.comment(
+                "Options for anvil mechanics",
+                "Easy Anvils replaces the anvil logic, so all mixin toggles in costs and universalRepair are disabled with it. It has its own options for most of them."
+        ).push("anvil");
         b.comment("Options for the XP costs of anvil actions, including the prior work penalty (\"RepairCost\") of items").push("costs");
         toggle(b, MixinToggle.NEVER_TOO_EXPENSIVE, "Removes the \"Too Expensive!\" limit of anvils");
         toggle(b, MixinToggle.NO_COST_IF_UNCHANGED, "If enabled, adding enchants with lower level or with already max lvl (anything leaving the resulting lvl the same as the one on the left item) will cost 0 XP in the anvil.");

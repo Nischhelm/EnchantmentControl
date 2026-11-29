@@ -12,15 +12,15 @@ import java.util.function.Predicate;
 public enum MixinToggle {
     ENCHANTMENT_INJECTION(List.of("debug", "enableEnchantmentInjection"), true, "EnchantmentSubclassMixin"),
 
-    NEVER_TOO_EXPENSIVE(List.of("anvil", "costs", "neverTooExpensive"), true, "anvil.AnvilMenuMixin_NoExpensive", "anvil.AnvilScreenMixin_NoExpensive"),
-    NO_COST_IF_UNCHANGED(List.of("anvil", "costs", "noCostIfUnchanged"), false, "anvil.AnvilMenuMixin_ZeroCostIfUnchanged"),
-    FREE_RENAMES(List.of("anvil", "costs", "freeRenames"), false, "anvil.AnvilMenuMixin_FreeRename"),
-    FREE_REPAIRS(List.of("anvil", "costs", "freeRepairs"), false, "anvil.AnvilMenuMixin_FreeRepair"),
-    NO_XP_COSTS(List.of("anvil", "costs", "noXPCosts"), false, "anvil.AnvilMenuMixin_NoXPCost", "anvil.AnvilScreenMixin_NoXPCost"),
-    CHANGE_SCALING(List.of("anvil", "costs", "priorWorkPenalty", "changeScaling"), false, "anvil.AnvilMenuMixin_RepairCostScaling"),
-    FREE_BOOK_COMBINATION(List.of("anvil", "costs", "priorWorkPenalty", "freeBookCombination"), false, "anvil.AnvilMenuMixin_FreeBookCombo"),
-    NO_INCREASE_ON_REPAIRS(List.of("anvil", "costs", "priorWorkPenalty", "noIncreaseOnRepairs"), false, "anvil.AnvilMenuMixin_NoPriceIncrease"),
-    UNIVERSAL_REPAIR(List.of("anvil", "universalRepair", "enabled"), false, "anvil.AnvilMenuMixin_UniversalRepair"),
+    NEVER_TOO_EXPENSIVE(List.of("anvil", "costs", "neverTooExpensive"), true, Boolean.TRUE::equals, List.of("easyanvils"), "anvil.AnvilMenuMixin_NoExpensive", "anvil.AnvilScreenMixin_NoExpensive"),
+    NO_COST_IF_UNCHANGED(List.of("anvil", "costs", "noCostIfUnchanged"), false, Boolean.TRUE::equals, List.of("easyanvils"), "anvil.AnvilMenuMixin_ZeroCostIfUnchanged"),
+    FREE_RENAMES(List.of("anvil", "costs", "freeRenames"), false, Boolean.TRUE::equals, List.of("easyanvils"), "anvil.AnvilMenuMixin_FreeRename"),
+    FREE_REPAIRS(List.of("anvil", "costs", "freeRepairs"), false, Boolean.TRUE::equals, List.of("easyanvils"), "anvil.AnvilMenuMixin_FreeRepair"),
+    NO_XP_COSTS(List.of("anvil", "costs", "noXPCosts"), false, Boolean.TRUE::equals, List.of("easyanvils"), "anvil.AnvilMenuMixin_NoXPCost", "anvil.AnvilScreenMixin_NoXPCost"),
+    CHANGE_SCALING(List.of("anvil", "costs", "priorWorkPenalty", "changeScaling"), false, Boolean.TRUE::equals, List.of("easyanvils"), "anvil.AnvilMenuMixin_RepairCostScaling"),
+    FREE_BOOK_COMBINATION(List.of("anvil", "costs", "priorWorkPenalty", "freeBookCombination"), false, Boolean.TRUE::equals, List.of("easyanvils"), "anvil.AnvilMenuMixin_FreeBookCombo"),
+    NO_INCREASE_ON_REPAIRS(List.of("anvil", "costs", "priorWorkPenalty", "noIncreaseOnRepairs"), false, Boolean.TRUE::equals, List.of("easyanvils"), "anvil.AnvilMenuMixin_NoPriceIncrease"),
+    UNIVERSAL_REPAIR(List.of("anvil", "universalRepair", "enabled"), false, Boolean.TRUE::equals, List.of("easyanvils"), "anvil.AnvilMenuMixin_UniversalRepair"),
     // vanilla behavior is ANVIL, every other value needs the mixins
     CREATIVE_SKIPS_ITEM_CHECK(List.of("itemTypes", "creativeSkipsItemCheck"), "NONE", value -> !"ANVIL".equals(value),
             "anvil.AnvilMenuMixin_CreativeItemCheck", "anvil.EnchantCommandMixin_CreativeItemCheck"),
@@ -65,9 +65,15 @@ public enum MixinToggle {
         return path.get(path.size() - 1);
     }
 
-    public boolean isEnabled() {
+    /** The first installed mod that disables this toggle, null if there is none */
+    public String getPresentIncompatibleMod() {
         for (String modId : incompatibleMods)
-            if (LoadingModList.get().getModFileById(modId) != null) return false;
+            if (LoadingModList.get().getModFileById(modId) != null) return modId;
+        return null;
+    }
+
+    public boolean isEnabled() {
+        if (getPresentIncompatibleMod() != null) return false;
         Object value = EarlyConfig.get(path);
         return enabledWhen.test(value != null && value.getClass() == defaultValue.getClass() ? value : defaultValue);
     }

@@ -2,6 +2,8 @@ package enchantmentcontrol.core;
 
 import enchantmentcontrol.config.EarlyConfig;
 import enchantmentcontrol.config.MixinToggle;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -12,6 +14,8 @@ import java.util.Map;
 import java.util.Set;
 
 public class EnchantmentControlMixinPlugin implements IMixinConfigPlugin {
+    private static final Logger LOGGER = LogManager.getLogger("EnchantmentControl");
+
     /** Mixin class name -> whether its toggle is enabled. Mixins without a toggle always apply */
     private final Map<String, Boolean> toggles = new HashMap<>();
 
@@ -19,6 +23,8 @@ public class EnchantmentControlMixinPlugin implements IMixinConfigPlugin {
     public void onLoad(String mixinPackage) {
         for (MixinToggle toggle : MixinToggle.values()) {
             boolean enabled = toggle.isEnabled();
+            String incompatible = toggle.getPresentIncompatibleMod();
+            if (incompatible != null) LOGGER.info("Disabled {} because {} is installed", String.join(".", toggle.path), incompatible);
             for (String mixin : toggle.mixins) this.toggles.put(mixinPackage + "." + mixin, enabled);
         }
 
