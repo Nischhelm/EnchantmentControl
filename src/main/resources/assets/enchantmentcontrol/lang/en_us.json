@@ -3,5 +3,7 @@
   "container.enchantmentcontrol.blood_anvil": "Blood Anvil",
   "container.enchantmentcontrol.blood_anvil.cost": "Sacrifice: %1$s Levels",
   "tooltip.enchantmentcontrol.anvil_uses.singular": " %d Anvil use (%d)",
-  "tooltip.enchantmentcontrol.anvil_uses": " %d Anvil uses (%d)"
+  "tooltip.enchantmentcontrol.anvil_uses": " %d Anvil uses (%d)",
+  "tooltip.enchantmentcontrol.enchant_count.full": " Enchanted fully",
+  "tooltip.enchantmentcontrol.enchant_count": " Enchanted %d / %d times"
 }

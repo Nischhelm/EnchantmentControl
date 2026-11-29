@@ -23,8 +23,10 @@
     "anvil.AnvilMenuMixin_UniversalRepair",
     "anvil.AnvilMenuMixin_ZeroCostIfUnchanged",
     "anvil.EnchantCommandMixin_CreativeItemCheck",
+    "etable.AnvilMenuMixin_ReEnchant",
     "etable.EnchantmentHelperMixin_MaxLevel",
     "etable.EnchantmentMenuMixin_AlwaysReroll",
+    "etable.EnchantmentMenuMixin_ReEnchant",
     "etable.EnchantmentTableBlockMixin_NoAirRequirement",
     "etable.PlayerAccessor"
   ],

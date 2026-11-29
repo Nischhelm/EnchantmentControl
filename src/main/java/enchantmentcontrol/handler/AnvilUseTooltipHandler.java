@@ -38,7 +38,7 @@ public class AnvilUseTooltipHandler {
         event.getToolTip().add(getLineAfterEnchantments(stack, event.getToolTip()), line);
     }
 
-    private static int getLineAfterEnchantments(ItemStack stack, List<Component> tooltip) {
+    static int getLineAfterEnchantments(ItemStack stack, List<Component> tooltip) {
         ListTag enchantments = stack.is(Items.ENCHANTED_BOOK) ? EnchantedBookItem.getEnchantments(stack) : stack.getEnchantmentTags();
         if (enchantments.isEmpty()) return Math.min(1, tooltip.size());
         CompoundTag last = enchantments.getCompound(enchantments.size() - 1);

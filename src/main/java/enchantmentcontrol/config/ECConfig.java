@@ -74,6 +74,14 @@ public class ECConfig {
     public static final ForgeConfigSpec.BooleanValue BLOOD_ANVIL_AS_WHITELIST;
 
     public static final ForgeConfigSpec.IntValue ETABLE_MAX_LVL;
+    public static final ForgeConfigSpec.DoubleValue RE_ENCHANT_SKIP_CHANCE;
+    public static final ForgeConfigSpec.IntValue RE_ENCHANT_MAX_TIMES;
+    public static final ForgeConfigSpec.BooleanValue RE_ENCHANT_ALLOW_INCOMPATIBLE;
+    public static final ForgeConfigSpec.BooleanValue RE_ENCHANT_COMBINE;
+    public static final ForgeConfigSpec.BooleanValue RE_ENCHANT_ALLOW_ANVILED;
+    public static final ForgeConfigSpec.BooleanValue ENCH_COUNT_TOOLTIP_ENABLED;
+    public static final ForgeConfigSpec.BooleanValue ENCH_COUNT_TOOLTIP_EVERYWHERE;
+    public static final ForgeConfigSpec.BooleanValue ENCH_COUNT_TOOLTIP_ON_SHIFT;
 
     public static final ForgeConfigSpec.EnumValue<AnvilCostUtil.ScalingType> SCALING_TYPE;
     public static final ForgeConfigSpec.DoubleValue SCALING_FACTOR;
@@ -351,6 +359,40 @@ public class ECConfig {
                 "Disabled with Apotheosis");
         toggle(b, MixinToggle.PREVIEW_CLUE, "Shows the enchantment clue directly in the enchanting table GUI instead of needing to hover over it.");
 
+        b.comment("Options for enchanting already enchanted items in the enchanting table").push("reEnchant");
+        toggle(b, MixinToggle.RE_ENCHANT,
+                "Allows to enchant already enchanted items in the enchanting table. This adds to the existing enchantments.",
+                "Disabled with Apotheosis");
+        RE_ENCHANT_SKIP_CHANCE = b.comment(
+                "Chance to not count an enchanting of an item, which allows to enchant it again more often than maxTimes",
+                "Requires allowReEnchant"
+        ).defineInRange("skipCountChance", 0.2, 0.0, 1.0);
+        RE_ENCHANT_MAX_TIMES = b.comment(
+                "How often items can be enchanted in the enchanting table before they can't be enchanted again.",
+                "Items enchanted through other means (loot etc) start at 0, just like unenchanted crafted items",
+                "Set to 0 to not allow re-enchanting at all, set to 1 to allow re-enchanting enchanted loot once",
+                "Requires allowReEnchant"
+        ).defineInRange("maxTimes", 1, 0, Integer.MAX_VALUE);
+        RE_ENCHANT_ALLOW_INCOMPATIBLE = b.comment(
+                "If enabled, enchantments incompatible with the existing ones can still be added when enchanting again",
+                "Requires allowReEnchant"
+        ).define("allowIncompatible", false);
+        RE_ENCHANT_COMBINE = b.comment(
+                "If enabled, rolled enchantments the item already has get combined with the existing lvl when enchanting again.",
+                "Works like the anvil (same lvls: +1, otherwise the higher one), capped at the enchantment's max lvl.",
+                "Requires allowReEnchant"
+        ).define("combineExisting", false);
+        RE_ENCHANT_ALLOW_ANVILED = b.comment(
+                "If enabled, items that have already been used in the anvil can be enchanted again too",
+                "Requires allowReEnchant"
+        ).define("allowAlreadyAnviled", false);
+
+        b.comment("Options for the tooltip showing how often an item has been enchanted in the enchanting table").push("tooltip");
+        ENCH_COUNT_TOOLTIP_ENABLED = b.comment("When in the enchanting table GUI, adds a tooltip to enchantable items to show how often they have been enchanted already. Only in advanced mode = F3+H").define("enabled", true);
+        ENCH_COUNT_TOOLTIP_EVERYWHERE = b.comment("When enabled, the tooltip will be shown everywhere, not just in the enchanting table GUI").define("showEverywhere", false);
+        ENCH_COUNT_TOOLTIP_ON_SHIFT = b.comment("When enabled, the tooltip will be shown when pressing Shift instead of requiring advanced mode (F3+H)").define("onShiftKey", false);
+        b.pop();
+        b.pop();
         b.pop();
 
         b.comment("Debug Options").push("debug");

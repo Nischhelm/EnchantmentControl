@@ -12,6 +12,7 @@ import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoWriter;
 import enchantmentcontrol.enchantment.JsonEnchantment;
 import enchantmentcontrol.util.EnchantmentInfo;
 import enchantmentcontrol.handler.AnvilUseTooltipHandler;
+import enchantmentcontrol.handler.EnchantCountTooltipHandler;
 import net.minecraft.core.registries.Registries;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
@@ -48,7 +49,10 @@ public class EnchantmentControl {
         if (EarlyConfig.getBoolean(BloodAnvil.ENABLED_PATH, true)) BloodAnvil.register(modBus);
 
         if (FMLEnvironment.dist == Dist.CLIENT)
+        {
             MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, AnvilUseTooltipHandler::onItemTooltip);
+            MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, EnchantCountTooltipHandler::onItemTooltip);
+        }
 
         EnchantmentInfoConfigReader.read();
     }
