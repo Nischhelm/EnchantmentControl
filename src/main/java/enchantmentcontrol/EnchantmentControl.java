@@ -27,8 +27,13 @@ public class EnchantmentControl {
     }
 
     private void onServerStarted(ServerStartedEvent event) {
-        for (Enchantment ench : ForgeRegistries.ENCHANTMENTS)
-            LOGGER.info("[ECTEST] {} ({}) maxLvl={}", ForgeRegistries.ENCHANTMENTS.getKey(ench), ench.getClass().getName(), ench.getMaxLevel());
+        Enchantment test = ForgeRegistries.ENCHANTMENTS.getValue(new net.minecraft.resources.ResourceLocation(MODID, "test"));
+        ((enchantmentcontrol.util.mixinwrapper.IEnchantmentPropertySetter) test).ec$setRarity(Enchantment.Rarity.VERY_RARE);
+        for (Enchantment ench : ForgeRegistries.ENCHANTMENTS) {
+            enchantmentcontrol.util.mixinwrapper.IOriginalEnchantmentProperties orig = (enchantmentcontrol.util.mixinwrapper.IOriginalEnchantmentProperties) ench;
+            LOGGER.info("[ECTEST] {} ({}) maxLvl={} rarity={} (orig {}) category={} (orig {})", ForgeRegistries.ENCHANTMENTS.getKey(ench), ench.getClass().getName(), ench.getMaxLevel(),
+                    ench.getRarity(), orig.ec$getOriginalRarity(), ench.category, orig.ec$getOriginalCategory());
+        }
         if (Boolean.getBoolean("enchantmentcontrol.prototypeHalt"))
             Runtime.getRuntime().halt(0);
     }

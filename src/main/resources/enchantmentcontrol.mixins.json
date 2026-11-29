@@ -6,6 +6,7 @@
   "refmap": "enchantmentcontrol.refmap.json",
   "plugin": "enchantmentcontrol.core.EnchantmentControlMixinPlugin",
   "mixins": [
+    "BaseEnchantmentMixin",
     "EnchantmentSubclassMixin"
   ],
   "injectors": {
