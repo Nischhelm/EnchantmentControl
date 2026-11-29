@@ -30,6 +30,8 @@ public enum MixinToggle {
     NO_AIR_REQUIREMENT(List.of("enchantingTable", "noAirRequirement"), false, Boolean.TRUE::equals, List.of("apotheosis"), "etable.EnchantmentTableBlockMixin_NoAirRequirement"),
     ALWAYS_REROLL(List.of("enchantingTable", "alwaysReroll"), false, Boolean.TRUE::equals, List.of("apotheosis"), "etable.EnchantmentMenuMixin_AlwaysReroll"),
     PREVIEW_CLUE(List.of("enchantingTable", "previewClue"), false, "etable.EnchantmentScreenMixin_PreviewClue"),
+    FIRST_ENCHANT_UNDERLINED(List.of("various", "firstEnchantUnderlined"), true, "various.ItemStackMixin_FirstEnchantUnderlined"),
+
     RE_ENCHANT(List.of("enchantingTable", "reEnchant", "allowReEnchant"), true, Boolean.TRUE::equals, List.of("apotheosis"), "etable.EnchantmentMenuMixin_ReEnchant", "etable.AnvilMenuMixin_ReEnchant");
 
     public static final List<String> DISABLED_CLASSES_PATH = List.of("debug", "disabledClasses");

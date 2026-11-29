@@ -437,6 +437,10 @@ public class ECConfig {
         b.pop();
         b.pop();
 
+        b.comment("Various options that don't fit anywhere else").push("various");
+        toggle(b, MixinToggle.FIRST_ENCHANT_UNDERLINED, "In tooltips of items with more than one enchantment, the first one is underlined");
+        b.pop();
+
         b.comment("Mod compatibility").push("compat");
         b.comment("Info about enchantments shown on enchanted books in Just Enough Items. Changes apply when JEI reloads (rejoining the world)").push("jei");
         JEI_ENABLED = b.comment("Global toggle for the enchantment info JEI plugin").define("enabled", true);

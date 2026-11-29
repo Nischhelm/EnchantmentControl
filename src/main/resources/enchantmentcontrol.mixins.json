@@ -30,7 +30,8 @@
     "etable.EnchantmentMenuMixin_AlwaysReroll",
     "etable.EnchantmentMenuMixin_ReEnchant",
     "etable.EnchantmentTableBlockMixin_NoAirRequirement",
-    "etable.PlayerAccessor"
+    "etable.PlayerAccessor",
+    "various.ItemStackMixin_FirstEnchantUnderlined"
   ],
   "client": [
     "anvil.AnvilScreenMixin_NoExpensive",
