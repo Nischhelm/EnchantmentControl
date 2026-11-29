@@ -6,6 +6,7 @@ import com.electronwill.nightconfig.toml.TomlFormat;
 import enchantmentcontrol.config.provider.BlacklistConfigProvider;
 import enchantmentcontrol.config.provider.IncompatibleConfigProvider;
 import enchantmentcontrol.config.provider.ItemTypeConfigProvider;
+import enchantmentcontrol.config.provider.MobTypeConfigProvider;
 import enchantmentcontrol.util.AnvilCostUtil;
 import enchantmentcontrol.util.UniversalRepairUtil;
 import net.minecraftforge.common.ForgeConfigSpec;
@@ -86,6 +87,7 @@ public class ECConfig {
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> DISABLED_ENCHANTMENTS;
 
     public static final ForgeConfigSpec.BooleanValue INFINITY_NO_ARROW;
+    public static final ForgeConfigSpec.ConfigValue<UnmodifiableConfig> MOB_TYPES;
 
     public static final ForgeConfigSpec.BooleanValue JEI_ENABLED;
     public static final ForgeConfigSpec.BooleanValue JEI_RARITY;
@@ -470,6 +472,18 @@ public class ECConfig {
                 "  COMMON = 20",
                 "  LEGENDARY = 1"
         })).worldRestart().define(List.of("rarities"), ECConfig::newTable, o -> o instanceof UnmodifiableConfig);
+        MOB_TYPES = b.comment(
+                "Mob types decide which mobs get extra damage from Smite (UNDEAD), Bane of Arthropods (ARTHROPOD) and Impaling (WATER).",
+                "UNDEAD also affects potions like healing and harming. Add mobs that don't have a mob type of their own to one of them here.",
+                "Available mob types: UNDEAD, ARTHROPOD, ILLAGER, WATER",
+                "Pattern: [advanced.mobTypes.UNDEAD] with type = \"MODID\" and values = [\"somemod\", ...]",
+                "Available types:",
+                "  EXACT: matches entity ids exactly",
+                "  MODID: matches all entities of the given modids",
+                "  REGEX: matches entity ids against regexes",
+                "  CLASS: matches entities that have one of the given classes in their java inheritance hierarchy",
+                "  TAG: matches entities with one of the given entity type tags"
+        ).define(List.of("mobTypes"), ECConfig::newTable, o -> o instanceof UnmodifiableConfig);
         b.pop();
 
         b.comment("Mod compatibility").push("compat");
@@ -526,6 +540,7 @@ public class ECConfig {
         ItemTypeConfigProvider.reload();
         BlacklistConfigProvider.reload();
         UniversalRepairUtil.reload();
+        MobTypeConfigProvider.reload();
     }
 
     public static Config newTable() {

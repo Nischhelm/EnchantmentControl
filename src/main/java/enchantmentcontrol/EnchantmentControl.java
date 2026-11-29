@@ -8,6 +8,7 @@ import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoConfigReade
 import enchantmentcontrol.config.provider.BlacklistConfigProvider;
 import enchantmentcontrol.config.provider.IncompatibleConfigProvider;
 import enchantmentcontrol.config.provider.ItemTypeConfigProvider;
+import enchantmentcontrol.config.provider.MobTypeConfigProvider;
 import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoInferrerWriter;
 import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoWriter;
 import enchantmentcontrol.enchantment.JsonEnchantment;
@@ -99,6 +100,7 @@ public class EnchantmentControl {
             }
             ItemTypeConfigProvider.reload();
             BlacklistConfigProvider.reload();
+            MobTypeConfigProvider.reload();
 
             ECConfig.SPEC.save();
             loadingComplete = true;

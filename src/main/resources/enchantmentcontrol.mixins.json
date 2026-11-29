@@ -35,7 +35,8 @@
     "rarity.EnchantmentRarityMixin",
     "various.EnchantRandomlyFunctionMixin_SkipUnknown",
     "various.EnchantmentMixin_LevelDisplay",
-    "various.ItemStackMixin_FirstEnchantUnderlined"
+    "various.ItemStackMixin_FirstEnchantUnderlined",
+    "various.LivingEntityMixin_MobType"
   ],
   "client": [
     "anvil.AnvilScreenMixin_NoExpensive",
