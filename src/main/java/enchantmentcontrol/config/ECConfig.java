@@ -192,6 +192,23 @@ public class ECConfig {
         b.pop();
         b.pop();
 
+        b.comment("Options for anvil mechanics").push("anvil");
+        b.comment("Options for the XP costs of anvil actions, including the prior work penalty (\"RepairCost\") of items").push("costs");
+        toggle(b, MixinToggle.NEVER_TOO_EXPENSIVE, "Removes the \"Too Expensive!\" limit of anvils");
+        toggle(b, MixinToggle.NO_COST_IF_UNCHANGED, "If enabled, adding enchants with lower level or with already max lvl (anything leaving the resulting lvl the same as the one on the left item) will cost 0 XP in the anvil.");
+        toggle(b, MixinToggle.FREE_RENAMES,
+                "If enabled, renaming an item in the anvil will not cost any XP.",
+                "If nothing else costs XP in that anvil action, the prior work penalty (\"RepairCost\") of the items isn't paid either, making plain renames completely free.");
+        toggle(b, MixinToggle.FREE_REPAIRS,
+                "If enabled, repairing an item in the anvil will not cost any XP.",
+                "This removes the 1 lvl per repair material used, as well as the 2 lvls for repairing with a second item of the same type.",
+                "If nothing else costs XP in that anvil action, the prior work penalty (\"RepairCost\") of the items isn't paid either, making plain repairs completely free.");
+        toggle(b, MixinToggle.NO_XP_COSTS,
+                "If enabled, using the anvil will never require or cost any XP. The XP cost isn't displayed anymore either.",
+                "Note: the prior work penalty (\"RepairCost\") of items still increases as usual and items can still become \"Too Expensive!\" if enabled. You can disable these separately.");
+        b.pop();
+        b.pop();
+
         b.comment("Debug Options").push("debug");
         toggle(b, MixinToggle.ENCHANTMENT_INJECTION,
                 "Disable this to stop this mod from hooking into the code of all enchantment classes (vanilla and modded) that override the default behavior.",

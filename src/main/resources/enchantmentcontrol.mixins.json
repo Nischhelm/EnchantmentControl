@@ -8,7 +8,16 @@
   "mixins": [
     "BaseEnchantmentMixin",
     "EnchantmentAccessor",
-    "EnchantmentSubclassMixin"
+    "EnchantmentSubclassMixin",
+    "anvil.AnvilMenuMixin_FreeRename",
+    "anvil.AnvilMenuMixin_FreeRepair",
+    "anvil.AnvilMenuMixin_NoExpensive",
+    "anvil.AnvilMenuMixin_NoXPCost",
+    "anvil.AnvilMenuMixin_ZeroCostIfUnchanged"
+  ],
+  "client": [
+    "anvil.AnvilScreenMixin_NoExpensive",
+    "anvil.AnvilScreenMixin_NoXPCost"
   ],
   "injectors": {
     "defaultRequire": 1

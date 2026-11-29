@@ -8,7 +8,13 @@ import java.util.function.Predicate;
  * Mixin class names are relative to the mixin package. Must not reference Minecraft or Forge config classes, as it's used by the mixin plugin.
  */
 public enum MixinToggle {
-    ENCHANTMENT_INJECTION(List.of("debug", "enableEnchantmentInjection"), true, "EnchantmentSubclassMixin");
+    ENCHANTMENT_INJECTION(List.of("debug", "enableEnchantmentInjection"), true, "EnchantmentSubclassMixin"),
+
+    NEVER_TOO_EXPENSIVE(List.of("anvil", "costs", "neverTooExpensive"), true, "anvil.AnvilMenuMixin_NoExpensive", "anvil.AnvilScreenMixin_NoExpensive"),
+    NO_COST_IF_UNCHANGED(List.of("anvil", "costs", "noCostIfUnchanged"), false, "anvil.AnvilMenuMixin_ZeroCostIfUnchanged"),
+    FREE_RENAMES(List.of("anvil", "costs", "freeRenames"), false, "anvil.AnvilMenuMixin_FreeRename"),
+    FREE_REPAIRS(List.of("anvil", "costs", "freeRepairs"), false, "anvil.AnvilMenuMixin_FreeRepair"),
+    NO_XP_COSTS(List.of("anvil", "costs", "noXPCosts"), false, "anvil.AnvilMenuMixin_NoXPCost", "anvil.AnvilScreenMixin_NoXPCost");
 
     public static final List<String> DISABLED_CLASSES_PATH = List.of("debug", "disabledClasses");
 
