@@ -31,6 +31,8 @@
     "etable.EnchantmentMenuMixin_ReEnchant",
     "etable.EnchantmentTableBlockMixin_NoAirRequirement",
     "etable.PlayerAccessor",
+    "rarity.AnvilMenuMixin_CustomRarity",
+    "rarity.EnchantmentRarityMixin",
     "various.EnchantRandomlyFunctionMixin_SkipUnknown",
     "various.EnchantmentMixin_LevelDisplay",
     "various.ItemStackMixin_FirstEnchantUnderlined"

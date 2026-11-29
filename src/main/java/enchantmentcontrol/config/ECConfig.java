@@ -460,6 +460,18 @@ public class ECConfig {
         ).define("infinityNeedsNoArrow", true);
         b.pop();
 
+        b.comment("Advanced options").push("advanced");
+        b.comment(withRestartNote(new String[]{
+                "Override vanilla rarity weights (COMMON = 10, UNCOMMON = 5, RARE = 2, VERY_RARE = 1)",
+                "or define your own rarities with their own weights here, which can then be used in the enchantment jsons.",
+                "Custom rarities cost like VERY_RARE in the anvil.",
+                "Pattern: RARITY_NAME = weight",
+                "Example:",
+                "  COMMON = 20",
+                "  LEGENDARY = 1"
+        })).worldRestart().define(List.of("rarities"), ECConfig::newTable, o -> o instanceof UnmodifiableConfig);
+        b.pop();
+
         b.comment("Mod compatibility").push("compat");
         b.comment("Info about enchantments shown on enchanted books in Just Enough Items. Changes apply when JEI reloads (rejoining the world)").push("jei");
         JEI_ENABLED = b.comment("Global toggle for the enchantment info JEI plugin").define("enabled", true);

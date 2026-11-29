@@ -47,11 +47,12 @@ public class AnvilCostUtil {
     }
 
     public static int getRarityMultiplier(Enchantment.Rarity rarity, boolean isBook) {
+        // custom rarities cost like VERY_RARE
         return switch (rarity) {
             case COMMON -> 1;
             case UNCOMMON -> isBook ? 1 : 2;
             case RARE -> isBook ? 2 : 4;
-            case VERY_RARE -> isBook ? 4 : 8;
+            default -> isBook ? 4 : 8;
         };
     }
 
