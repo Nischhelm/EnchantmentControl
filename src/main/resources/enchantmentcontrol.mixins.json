@@ -22,11 +22,16 @@
     "anvil.AnvilMenuMixin_RepairCostScaling",
     "anvil.AnvilMenuMixin_UniversalRepair",
     "anvil.AnvilMenuMixin_ZeroCostIfUnchanged",
-    "anvil.EnchantCommandMixin_CreativeItemCheck"
+    "anvil.EnchantCommandMixin_CreativeItemCheck",
+    "etable.EnchantmentHelperMixin_MaxLevel",
+    "etable.EnchantmentMenuMixin_AlwaysReroll",
+    "etable.EnchantmentTableBlockMixin_NoAirRequirement",
+    "etable.PlayerAccessor"
   ],
   "client": [
     "anvil.AnvilScreenMixin_NoExpensive",
-    "anvil.AnvilScreenMixin_NoXPCost"
+    "anvil.AnvilScreenMixin_NoXPCost",
+    "etable.EnchantmentScreenMixin_PreviewClue"
   ],
   "injectors": {
     "defaultRequire": 1

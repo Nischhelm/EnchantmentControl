@@ -1,5 +1,7 @@
 package enchantmentcontrol.config;
 
+import net.minecraftforge.fml.loading.LoadingModList;
+
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -21,13 +23,21 @@ public enum MixinToggle {
     UNIVERSAL_REPAIR(List.of("anvil", "universalRepair", "enabled"), false, "anvil.AnvilMenuMixin_UniversalRepair"),
     // vanilla behavior is ANVIL, every other value needs the mixins
     CREATIVE_SKIPS_ITEM_CHECK(List.of("itemTypes", "creativeSkipsItemCheck"), "NONE", value -> !"ANVIL".equals(value),
-            "anvil.AnvilMenuMixin_CreativeItemCheck", "anvil.EnchantCommandMixin_CreativeItemCheck");
+            "anvil.AnvilMenuMixin_CreativeItemCheck", "anvil.EnchantCommandMixin_CreativeItemCheck"),
+
+    // set to -1 to disable
+    ETABLE_MAX_LVL(List.of("enchantingTable", "maxLvl"), 30, value -> (Integer) value >= 0, List.of("apotheosis"), "etable.EnchantmentHelperMixin_MaxLevel"),
+    NO_AIR_REQUIREMENT(List.of("enchantingTable", "noAirRequirement"), false, Boolean.TRUE::equals, List.of("apotheosis"), "etable.EnchantmentTableBlockMixin_NoAirRequirement"),
+    ALWAYS_REROLL(List.of("enchantingTable", "alwaysReroll"), false, Boolean.TRUE::equals, List.of("apotheosis"), "etable.EnchantmentMenuMixin_AlwaysReroll"),
+    PREVIEW_CLUE(List.of("enchantingTable", "previewClue"), false, "etable.EnchantmentScreenMixin_PreviewClue");
 
     public static final List<String> DISABLED_CLASSES_PATH = List.of("debug", "disabledClasses");
 
     public final List<String> path;
     public final Object defaultValue;
     private final Predicate<Object> enabledWhen;
+    /** Mod ids that make the toggle always disabled when present */
+    private final List<String> incompatibleMods;
     public final List<String> mixins;
 
     MixinToggle(List<String> path, boolean defaultValue, String... mixins) {
@@ -35,9 +45,14 @@ public enum MixinToggle {
     }
 
     MixinToggle(List<String> path, Object defaultValue, Predicate<Object> enabledWhen, String... mixins) {
+        this(path, defaultValue, enabledWhen, List.of(), mixins);
+    }
+
+    MixinToggle(List<String> path, Object defaultValue, Predicate<Object> enabledWhen, List<String> incompatibleMods, String... mixins) {
         this.path = path;
         this.defaultValue = defaultValue;
         this.enabledWhen = enabledWhen;
+        this.incompatibleMods = incompatibleMods;
         this.mixins = List.of(mixins);
     }
 
@@ -46,6 +61,8 @@ public enum MixinToggle {
     }
 
     public boolean isEnabled() {
+        for (String modId : incompatibleMods)
+            if (LoadingModList.get().getModFileById(modId) != null) return false;
         Object value = EarlyConfig.get(path);
         return enabledWhen.test(value != null && value.getClass() == defaultValue.getClass() ? value : defaultValue);
     }

@@ -73,6 +73,8 @@ public class ECConfig {
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> BLOOD_ANVIL_BLACKLIST;
     public static final ForgeConfigSpec.BooleanValue BLOOD_ANVIL_AS_WHITELIST;
 
+    public static final ForgeConfigSpec.IntValue ETABLE_MAX_LVL;
+
     public static final ForgeConfigSpec.EnumValue<AnvilCostUtil.ScalingType> SCALING_TYPE;
     public static final ForgeConfigSpec.DoubleValue SCALING_FACTOR;
     public static final ForgeConfigSpec.EnumValue<AnvilCostUtil.ComboType> COMBINATION_TYPE;
@@ -333,6 +335,22 @@ public class ECConfig {
         BLOOD_ANVIL_BLACKLIST = b.comment("Items that can't receive enchantments from the Blood Anvil").defineListAllowEmpty(List.of("targetBlacklist"), ArrayList::new, o -> o instanceof String);
         BLOOD_ANVIL_AS_WHITELIST = b.comment("Treats targetBlacklist as whitelist").define("targetBlacklistIsWhitelist", false);
         b.pop();
+        b.pop();
+
+        b.comment("Options for enchanting table mechanics").push("enchantingTable");
+        ETABLE_MAX_LVL = b.comment(withRestartNote(new String[]{
+                "Max level the enchanting table can roll. Only works in steps of 2.",
+                "Set to -1 to not change the table at all",
+                "Disabled with Apotheosis"
+        })).worldRestart().defineInRange("maxLvl", 30, -1, Integer.MAX_VALUE);
+        toggle(b, MixinToggle.NO_AIR_REQUIREMENT,
+                "Removes the requirement of the blocks between the enchanting table and bookshelves needing to be air (or similar) for the bookshelves to count.",
+                "Disabled with Apotheosis");
+        toggle(b, MixinToggle.ALWAYS_REROLL,
+                "Restores the behavior of older Minecraft versions of rolling new enchantments whenever the contents of the enchanting table change.",
+                "Disabled with Apotheosis");
+        toggle(b, MixinToggle.PREVIEW_CLUE, "Shows the enchantment clue directly in the enchanting table GUI instead of needing to hover over it.");
+
         b.pop();
 
         b.comment("Debug Options").push("debug");
