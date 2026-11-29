@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.*;
@@ -197,6 +198,45 @@ public class ItemTypeConfigProvider {
 
         ECConfig.ITEM_TYPES_GENERAL.set(ECConfig.writeStringListTable(toIds(byName)));
         ECConfig.ITEM_TYPES_ANVIL.set(ECConfig.writeStringListTable(toIds(byNameAnvil)));
+    }
+
+    /**
+     * Lists all enchantments and items that override the applicability checks in the blacklists and turns those into whitelists,
+     * so nothing uses its own rules unless added back. For full control over item types
+     */
+    public static void printBlacklists() {
+        String canEnchantName = ObfuscationReflectionHelper.findMethod(Enchantment.class, "m_6081_", ItemStack.class).getName();
+        List<String> enchantments = new ArrayList<>();
+        List<String> enchantmentsAnvil = new ArrayList<>();
+        for (Enchantment ench : ForgeRegistries.ENCHANTMENTS) {
+            String id = String.valueOf(ForgeRegistries.ENCHANTMENTS.getKey(ench));
+            if (isOverridden(ench.getClass(), Enchantment.class, "canApplyAtEnchantingTable", ItemStack.class)) enchantments.add(id);
+            if (isOverridden(ench.getClass(), Enchantment.class, canEnchantName, ItemStack.class)) enchantmentsAnvil.add(id);
+        }
+        List<String> items = new ArrayList<>();
+        for (Item item : ForgeRegistries.ITEMS)
+            if (isOverridden(item.getClass(), Item.class, "canApplyAtEnchantingTable", ItemStack.class, Enchantment.class)) items.add(String.valueOf(ForgeRegistries.ITEMS.getKey(item)));
+
+        Collections.sort(enchantments);
+        Collections.sort(enchantmentsAnvil);
+        Collections.sort(items);
+        ECConfig.ENCH_BLACKLIST_GENERAL.set(enchantments);
+        ECConfig.GENERAL_ALLOW_MODDED.set(false);
+        ECConfig.ENCH_BLACKLIST_ANVIL.set(enchantmentsAnvil);
+        ECConfig.ANVIL_ALLOW_MODDED.set(false);
+        ECConfig.ITEM_BLACKLIST.set(items);
+        ECConfig.ALLOW_MODDED_ITEMS.set(false);
+    }
+
+    /** Whether the class (or a superclass below baseClass) declares the method itself */
+    private static boolean isOverridden(Class<?> clazz, Class<?> baseClass, String name, Class<?>... params) {
+        for (Class<?> c = clazz; c != null && c != baseClass; c = c.getSuperclass()) {
+            try {
+                c.getDeclaredMethod(name, params);
+                return true;
+            } catch (NoSuchMethodException ignored) {}
+        }
+        return false;
     }
 
     private static Map<String, List<String>> toIds(Map<String, Set<Enchantment>> byName) {

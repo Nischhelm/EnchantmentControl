@@ -94,6 +94,7 @@ public class EnchantmentControl {
 
             if (ECConfig.PRINT_TYPES.get()) {
                 ItemTypeConfigProvider.printDefaultItemTypes();
+                if (ECConfig.PRINT_TYPE_BLACKLISTS.get()) ItemTypeConfigProvider.printBlacklists();
                 ECConfig.PRINT_TYPES.set(false);
             }
             ItemTypeConfigProvider.reload();

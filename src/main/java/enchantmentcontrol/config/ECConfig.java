@@ -25,6 +25,7 @@ public class ECConfig {
     public static final ForgeConfigSpec.BooleanValue PRINT_INFERRED_EXPANDED;
     public static final ForgeConfigSpec.BooleanValue PRINT_INCOMPATS;
     public static final ForgeConfigSpec.BooleanValue PRINT_TYPES;
+    public static final ForgeConfigSpec.BooleanValue PRINT_TYPE_BLACKLISTS;
     public static final List<String> CREATE_ENCHANTMENTS_PATH = List.of("firstSetup", "shouldCreateEnchantments");
 
     public static final ForgeConfigSpec.BooleanValue INCOMPAT_ENABLED;
@@ -157,6 +158,11 @@ public class ECConfig {
                 "",
                 "WARNING: this will overwrite your current itemTypes.general.types and itemTypes.anvil.types!"
         ).define("printTypes", true);
+        PRINT_TYPE_BLACKLISTS = b.comment(
+                "If enabled, printTypes also lists all enchantments and items that have their own rules for which items they go on in the moddedEnchantmentBlacklist / moddedItemBlacklist options,",
+                "and turns those into whitelists by disabling the allowModded...Behaviors options. Nothing uses its own rules then, until added back to the lists.",
+                "This makes it easier to see which enchantments and items need to be accounted for, if you want full control over item types"
+        ).define("printItemTypeBlacklists", false);
         b.comment(
                 "Property jsons for enchantments found in /config/enchantmentcontrol/enchantments/... that are unknown in game will be created and filled with the given properties.",
                 "Unset rarity defaults to COMMON, category to BREAKABLE and slots to all slots. Everything else uses the vanilla Enchantment defaults.",
