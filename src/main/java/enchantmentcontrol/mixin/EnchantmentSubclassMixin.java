@@ -2,21 +2,71 @@ package enchantmentcontrol.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import enchantmentcontrol.core.EnchantmentHooks;
 import enchantmentcontrol.core.EnchantmentTargetsPlaceholder;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import org.spongepowered.asm.mixin.Mixin;
 
+/**
+ * Applied to every subclass of Enchantment, see MixinTargetPatcher.
+ * Targets get swapped at runtime, so the refmap can't be used: each selector names the dev and the SRG name.
+ */
 @Mixin(EnchantmentTargetsPlaceholder.class)
 public abstract class EnchantmentSubclassMixin extends Enchantment {
     protected EnchantmentSubclassMixin(Rarity rarity, EnchantmentCategory category, EquipmentSlot[] slots) {
         super(rarity, category, slots);
     }
 
-    // Targets get swapped at runtime, so the refmap can't be used: dev name + SRG name
+    @WrapMethod(method = {"getMinLevel()I", "m_44702_()I"}, remap = false)
+    private int ec$getMinLevel(Operation<Integer> original) {
+        return EnchantmentHooks.getMinLevel(this, original);
+    }
+
     @WrapMethod(method = {"getMaxLevel()I", "m_6586_()I"}, remap = false)
     private int ec$getMaxLevel(Operation<Integer> original) {
-        return original.call() + 100;
+        return EnchantmentHooks.getMaxLevel(this, original);
+    }
+
+    @WrapMethod(method = {"getMinCost(I)I", "m_6183_(I)I"}, remap = false)
+    private int ec$getMinCost(int lvl, Operation<Integer> original) {
+        return EnchantmentHooks.getMinCost(this, lvl, original);
+    }
+
+    @WrapMethod(method = {"getMaxCost(I)I", "m_6175_(I)I"}, remap = false)
+    private int ec$getMaxCost(int lvl, Operation<Integer> original) {
+        return EnchantmentHooks.getMaxCost(this, lvl, original);
+    }
+
+    @WrapMethod(method = {"getFullname(I)Lnet/minecraft/network/chat/Component;", "m_44700_(I)Lnet/minecraft/network/chat/Component;"}, remap = false)
+    private Component ec$getFullname(int lvl, Operation<Component> original) {
+        return EnchantmentHooks.getFullname(this, lvl, original);
+    }
+
+    @WrapMethod(method = {"isTreasureOnly()Z", "m_6591_()Z"}, remap = false)
+    private boolean ec$isTreasureOnly(Operation<Boolean> original) {
+        return EnchantmentHooks.isTreasureOnly(this, original);
+    }
+
+    @WrapMethod(method = {"isCurse()Z", "m_6589_()Z"}, remap = false)
+    private boolean ec$isCurse(Operation<Boolean> original) {
+        return EnchantmentHooks.isCurse(this, original);
+    }
+
+    @WrapMethod(method = {"isTradeable()Z", "m_6594_()Z"}, remap = false)
+    private boolean ec$isTradeable(Operation<Boolean> original) {
+        return EnchantmentHooks.isTradeable(this, original);
+    }
+
+    @WrapMethod(method = {"isDiscoverable()Z", "m_6592_()Z"}, remap = false)
+    private boolean ec$isDiscoverable(Operation<Boolean> original) {
+        return EnchantmentHooks.isDiscoverable(this, original);
+    }
+
+    @WrapMethod(method = "isAllowedOnBooks()Z", remap = false)
+    private boolean ec$isAllowedOnBooks(Operation<Boolean> original) {
+        return EnchantmentHooks.isAllowedOnBooks(this, original);
     }
 }

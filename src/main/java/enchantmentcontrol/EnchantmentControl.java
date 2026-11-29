@@ -1,14 +1,25 @@
 package enchantmentcontrol;
 
 import com.mojang.logging.LogUtils;
-import enchantmentcontrol.prototype.TestEnchantment;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.server.ServerStartedEvent;
+import enchantmentcontrol.config.ECConfig;
+import enchantmentcontrol.config.EarlyConfig;
+import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoConfigReader;
+import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoInferrerWriter;
+import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoWriter;
+import enchantmentcontrol.enchantment.JsonEnchantment;
+import enchantmentcontrol.util.EnchantmentInfo;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.event.config.ModConfigEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegisterEvent;
 import org.slf4j.Logger;
 
 @Mod(EnchantmentControl.MODID)
@@ -16,25 +27,51 @@ public class EnchantmentControl {
     public static final String MODID = "enchantmentcontrol";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    private static final DeferredRegister<Enchantment> ENCHANTMENTS = DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, MODID);
-    static {
-        ENCHANTMENTS.register("test", TestEnchantment::new);
-    }
+    public static volatile boolean loadingComplete = false;
 
     public EnchantmentControl() {
-        ENCHANTMENTS.register(FMLJavaModLoadingContext.get().getModEventBus());
-        MinecraftForge.EVENT_BUS.addListener(this::onServerStarted);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ECConfig.SPEC, ECConfig.FILE_NAME);
+
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+        modBus.addListener(EventPriority.LOWEST, this::onRegister);
+        modBus.addListener(this::onLoadComplete);
+        modBus.addListener(this::onConfigReload);
+
+        EnchantmentInfoConfigReader.read();
     }
 
-    private void onServerStarted(ServerStartedEvent event) {
-        Enchantment test = ForgeRegistries.ENCHANTMENTS.getValue(new net.minecraft.resources.ResourceLocation(MODID, "test"));
-        ((enchantmentcontrol.util.mixinwrapper.IEnchantmentPropertySetter) test).ec$setRarity(Enchantment.Rarity.VERY_RARE);
-        for (Enchantment ench : ForgeRegistries.ENCHANTMENTS) {
-            enchantmentcontrol.util.mixinwrapper.IOriginalEnchantmentProperties orig = (enchantmentcontrol.util.mixinwrapper.IOriginalEnchantmentProperties) ench;
-            LOGGER.info("[ECTEST] {} ({}) maxLvl={} rarity={} (orig {}) category={} (orig {})", ForgeRegistries.ENCHANTMENTS.getKey(ench), ench.getClass().getName(), ench.getMaxLevel(),
-                    ench.getRarity(), orig.ec$getOriginalRarity(), ench.category, orig.ec$getOriginalCategory());
-        }
-        if (Boolean.getBoolean("enchantmentcontrol.prototypeHalt"))
-            Runtime.getRuntime().halt(0);
+    // lowest so all other mods already registered their enchantments
+    private void onRegister(RegisterEvent event) {
+        // common config is only loaded after registration
+        if (!EarlyConfig.getBoolean(ECConfig.CREATE_ENCHANTMENTS_PATH, false)) return;
+        event.register(Registries.ENCHANTMENT, helper -> {
+            for (EnchantmentInfo info : EnchantmentInfo.getAll()) {
+                ResourceLocation id = new ResourceLocation(info.id);
+                if (ForgeRegistries.ENCHANTMENTS.containsKey(id)) continue;
+                LOGGER.info("Registering custom enchantment {}", info.id);
+                helper.register(id, new JsonEnchantment(info));
+            }
+        });
+    }
+
+    private void onLoadComplete(FMLLoadCompleteEvent event) {
+        event.enqueueWork(() -> {
+            EnchantmentInfoConfigReader.applyManualOverrides();
+            EnchantmentInfo.linkEnchantments();
+
+            if (ECConfig.PRINT_INFERRED.get()) {
+                EnchantmentInfoInferrerWriter.printInferred();
+                ECConfig.PRINT_INFERRED.set(false);
+            }
+            if (ECConfig.PRINT_LOADED.get()) EnchantmentInfoWriter.printLoaded();
+
+            ECConfig.SPEC.save();
+            loadingComplete = true;
+        });
+    }
+
+    private void onConfigReload(ModConfigEvent.Reloading event) {
+        if (!event.getConfig().getModId().equals(MODID) || !loadingComplete) return;
+        ECConfig.onReload();
     }
 }
