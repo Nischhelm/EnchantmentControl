@@ -1,8 +1,19 @@
 {
-    "variants": {
-        "facing=south": { "model": "enchantmentcontrol:blood_anvil" },
-        "facing=west": { "model": "enchantmentcontrol:blood_anvil", "y": 90 },
-        "facing=north": { "model": "enchantmentcontrol:blood_anvil", "y": 180 },
-        "facing=east": { "model": "enchantmentcontrol:blood_anvil", "y": 270 }
+  "variants": {
+    "facing=south": {
+      "model": "enchantmentcontrol:block/blood_anvil"
+    },
+    "facing=west": {
+      "model": "enchantmentcontrol:block/blood_anvil",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "enchantmentcontrol:block/blood_anvil",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "enchantmentcontrol:block/blood_anvil",
+      "y": 270
     }
+  }
 }

@@ -61,6 +61,18 @@ public class ECConfig {
         }
     }
 
+    public static final ForgeConfigSpec.IntValue BLOOD_ANVIL_COST;
+    public static final ForgeConfigSpec.BooleanValue BLOOD_ANVIL_DYNAMIC_COST;
+    public static final ForgeConfigSpec.BooleanValue BLOOD_ANVIL_MOVE_PENALTY;
+    public static final ForgeConfigSpec.BooleanValue BLOOD_ANVIL_ALLOW_BOOKS;
+    public static final ForgeConfigSpec.BooleanValue BLOOD_ANVIL_ALLOW_ENCHANTED;
+    public static final ForgeConfigSpec.BooleanValue BLOOD_ANVIL_ALLOW_ILLEGAL_LEVELS;
+    public static final ForgeConfigSpec.BooleanValue BLOOD_ANVIL_ALLOW_EXCLUSIVE_ORIGINAL;
+    public static final ForgeConfigSpec.BooleanValue BLOOD_ANVIL_ALLOW_EXCLUSIVE_TARGET;
+    public static final ForgeConfigSpec.BooleanValue BLOOD_ANVIL_ALLOW_UNAPPLICABLE;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> BLOOD_ANVIL_BLACKLIST;
+    public static final ForgeConfigSpec.BooleanValue BLOOD_ANVIL_AS_WHITELIST;
+
     public static final ForgeConfigSpec.EnumValue<AnvilCostUtil.ScalingType> SCALING_TYPE;
     public static final ForgeConfigSpec.DoubleValue SCALING_FACTOR;
     public static final ForgeConfigSpec.EnumValue<AnvilCostUtil.ComboType> COMBINATION_TYPE;
@@ -287,6 +299,39 @@ public class ECConfig {
                 "Items that can't be repaired with the universal repair item.",
                 "Entries with a colon are item ids (modid:itemname), entries without a colon are item type names as defined in itemTypes (for example SWORD or ARMOR)"
         ).defineListAllowEmpty(List.of("itemBlacklist"), ArrayList::new, o -> o instanceof String);
+        b.pop();
+
+        b.comment("Options for the Blood Anvil, a block similar to the anvil which moves the enchantments of the left item onto the right item").push("bloodAnvil");
+        b.comment(
+                "Enables the Blood Anvil.",
+                "Clients joining a server need the same setting, otherwise they can't connect. Changes need a restart."
+        ).worldRestart().define("enabled", true);
+        BLOOD_ANVIL_COST = b.comment("How many XP levels using the Blood Anvil costs, flat").defineInRange("cost", 100, 0, Integer.MAX_VALUE);
+        BLOOD_ANVIL_DYNAMIC_COST = b.comment("If enabled, the cost depends on the moved enchantments instead: their lvl times a rarity multiplier, like in the anvil").define("costIsDynamic", false);
+        BLOOD_ANVIL_MOVE_PENALTY = b.comment("If enabled, the prior work penalties of both items get combined too, the same way the anvil does according to anvil.costs.priorWorkPenalty.combinationType, but without increasing it").define("movePriorWorkPenalty", true);
+        BLOOD_ANVIL_ALLOW_BOOKS = b.comment("Allows to move enchantments onto a book or enchanted book").define("allowBooks", false);
+        BLOOD_ANVIL_ALLOW_ENCHANTED = b.comment(
+                "Allows to move enchantments onto an already enchanted item.",
+                "If a moved enchantment is already on the item, the one with the bigger level is kept, ignoring combination rules like 4+4=5"
+        ).define("allowEnchanted", true);
+        BLOOD_ANVIL_ALLOW_ILLEGAL_LEVELS = b.comment(
+                "If disabled, levels of moved enchantments get clamped to their allowed range",
+                "Note: enchantments already on the target item keep their level, even if it's outside of the allowed range"
+        ).define("allowIllegalLevels", false);
+        BLOOD_ANVIL_ALLOW_EXCLUSIVE_ORIGINAL = b.comment(
+                "If disabled, only one of mutually exclusive enchantments on the original item gets moved.",
+                "Enabling this allows to move existing illegal enchantment combinations."
+        ).define("allowMutuallyExclusiveOriginal", false);
+        BLOOD_ANVIL_ALLOW_EXCLUSIVE_TARGET = b.comment(
+                "If disabled, enchantments that are mutually exclusive with ones already on the target item don't get moved.",
+                "Only matters if allowEnchanted is enabled. Enabling this allows to create illegal enchantment combinations."
+        ).define("allowMutuallyExclusiveTarget", false);
+        BLOOD_ANVIL_ALLOW_UNAPPLICABLE = b.comment(
+                "If enabled, moved enchantments don't need to be able to go on the target item.",
+                "Note: this allows all kinds of unintended item and enchantment combinations of which most will not do anything. Handle with care"
+        ).define("allowUnapplicable", false);
+        BLOOD_ANVIL_BLACKLIST = b.comment("Items that can't receive enchantments from the Blood Anvil").defineListAllowEmpty(List.of("targetBlacklist"), ArrayList::new, o -> o instanceof String);
+        BLOOD_ANVIL_AS_WHITELIST = b.comment("Treats targetBlacklist as whitelist").define("targetBlacklistIsWhitelist", false);
         b.pop();
         b.pop();
 

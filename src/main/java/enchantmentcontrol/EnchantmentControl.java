@@ -1,6 +1,7 @@
 package enchantmentcontrol;
 
 import com.mojang.logging.LogUtils;
+import enchantmentcontrol.bloodanvil.BloodAnvil;
 import enchantmentcontrol.config.ECConfig;
 import enchantmentcontrol.config.EarlyConfig;
 import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoConfigReader;
@@ -42,6 +43,9 @@ public class EnchantmentControl {
         modBus.addListener(EventPriority.LOWEST, this::onRegister);
         modBus.addListener(this::onLoadComplete);
         modBus.addListener(this::onConfigReload);
+
+        // registries need to match between client and server, so this can't be changed without a restart
+        if (EarlyConfig.getBoolean(BloodAnvil.ENABLED_PATH, true)) BloodAnvil.register(modBus);
 
         if (FMLEnvironment.dist == Dist.CLIENT)
             MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, AnvilUseTooltipHandler::onItemTooltip);
