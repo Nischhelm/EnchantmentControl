@@ -444,6 +444,9 @@ public class ECConfig {
         toggle(b, MixinToggle.FIX_LEVEL_DISPLAY,
                 "Displays enchantment levels without a lang entry (vanilla only has 1-10) as numbers, instead of \"enchantment.level.11\".",
                 "Levels with a lang entry keep using it, so resource packs can still change them");
+        toggle(b, MixinToggle.FIX_LOOT_TABLE_CRASH,
+                "Loot tables with enchant_randomly functions listing unknown enchantments (for example of mods that aren't installed) skip those enchantments instead of failing to load entirely.",
+                "If all listed enchantments are unknown, any enchantment can be chosen like with an empty list");
         INFINITY_NO_ARROW = b.comment(
                 "Allows to draw bows enchanted with Infinity without having any arrows in the inventory.",
                 "Vanilla Infinity already shoots without consuming arrows, but still requires one to be in the inventory to start drawing the bow.",

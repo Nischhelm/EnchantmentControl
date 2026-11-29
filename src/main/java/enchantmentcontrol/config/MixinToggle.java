@@ -32,6 +32,7 @@ public enum MixinToggle {
     PREVIEW_CLUE(List.of("enchantingTable", "previewClue"), false, "etable.EnchantmentScreenMixin_PreviewClue"),
     FIRST_ENCHANT_UNDERLINED(List.of("various", "firstEnchantUnderlined"), true, "various.ItemStackMixin_FirstEnchantUnderlined"),
     FIX_LEVEL_DISPLAY(List.of("various", "fixLevelDisplay"), true, "various.EnchantmentMixin_LevelDisplay"),
+    FIX_LOOT_TABLE_CRASH(List.of("various", "skipUnknownLootEnchantments"), true, "various.EnchantRandomlyFunctionMixin_SkipUnknown"),
 
     RE_ENCHANT(List.of("enchantingTable", "reEnchant", "allowReEnchant"), true, Boolean.TRUE::equals, List.of("apotheosis"), "etable.EnchantmentMenuMixin_ReEnchant", "etable.AnvilMenuMixin_ReEnchant");
 
