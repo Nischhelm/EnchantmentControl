@@ -1,32 +1,36 @@
 package enchantmentcontrol.core;
 
-import enchantmentcontrol.config.ECConfig;
 import enchantmentcontrol.config.EarlyConfig;
+import enchantmentcontrol.config.MixinToggle;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class EnchantmentControlMixinPlugin implements IMixinConfigPlugin {
-    private String subclassMixin;
-    private boolean injectionEnabled;
+    /** Mixin class name -> whether its toggle is enabled. Mixins without a toggle always apply */
+    private final Map<String, Boolean> toggles = new HashMap<>();
 
     @Override
     public void onLoad(String mixinPackage) {
-        this.subclassMixin = mixinPackage + ".EnchantmentSubclassMixin";
-        this.injectionEnabled = EarlyConfig.getBoolean(ECConfig.ENABLE_INJECTION_PATH, true);
-        if (!this.injectionEnabled) return;
+        for (MixinToggle toggle : MixinToggle.values()) {
+            boolean enabled = toggle.isEnabled();
+            for (String mixin : toggle.mixins) this.toggles.put(mixinPackage + "." + mixin, enabled);
+        }
 
-        List<?> disabled = EarlyConfig.getList(ECConfig.DISABLED_CLASSES_PATH);
+        if (!MixinToggle.ENCHANTMENT_INJECTION.isEnabled()) return;
+        List<?> disabled = EarlyConfig.getList(MixinToggle.DISABLED_CLASSES_PATH);
         List<String> targets = EnchantmentSubclassScanner.scan().stream().filter(name -> !disabled.contains(name)).toList();
-        MixinTargetPatcher.install(this.subclassMixin, targets);
+        MixinTargetPatcher.install(mixinPackage + ".EnchantmentSubclassMixin", targets);
     }
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        return this.injectionEnabled || !mixinClassName.equals(this.subclassMixin);
+        return this.toggles.getOrDefault(mixinClassName, true);
     }
 
     @Override public String getRefMapperConfig() { return null; }

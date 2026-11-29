@@ -29,7 +29,7 @@ public abstract class BaseEnchantmentMixin implements IEnchantmentPropertySetter
     @Unique private EnchantmentCategory ec$originalCategory;
     @Unique private EquipmentSlot[] ec$originalSlots;
 
-    @Inject(method = "<init>", at = @At("TAIL"), require = 1)
+    @Inject(method = "<init>", at = @At("TAIL"))
     private void ec$storeOriginals(Enchantment.Rarity rarity, EnchantmentCategory category, EquipmentSlot[] slots, CallbackInfo ci) {
         // all three are final, so subclasses can't change them after this
         this.ec$originalRarity = this.rarity;
@@ -37,67 +37,67 @@ public abstract class BaseEnchantmentMixin implements IEnchantmentPropertySetter
         this.ec$originalSlots = this.slots;
     }
 
-    @WrapMethod(method = "getMinLevel", require = 1)
+    @WrapMethod(method = "getMinLevel")
     private int ec$getMinLevel(Operation<Integer> original) {
         return EnchantmentHooks.getMinLevel((Enchantment) (Object) this, original);
     }
 
-    @WrapMethod(method = "getMaxLevel", require = 1)
+    @WrapMethod(method = "getMaxLevel")
     private int ec$getMaxLevel(Operation<Integer> original) {
         return EnchantmentHooks.getMaxLevel((Enchantment) (Object) this, original);
     }
 
-    @WrapMethod(method = "getMinCost", require = 1)
+    @WrapMethod(method = "getMinCost")
     private int ec$getMinCost(int lvl, Operation<Integer> original) {
         return EnchantmentHooks.getMinCost((Enchantment) (Object) this, lvl, original);
     }
 
-    @WrapMethod(method = "getMaxCost", require = 1)
+    @WrapMethod(method = "getMaxCost")
     private int ec$getMaxCost(int lvl, Operation<Integer> original) {
         return EnchantmentHooks.getMaxCost((Enchantment) (Object) this, lvl, original);
     }
 
-    @WrapMethod(method = "getFullname", require = 1)
+    @WrapMethod(method = "getFullname")
     private Component ec$getFullname(int lvl, Operation<Component> original) {
         return EnchantmentHooks.getFullname((Enchantment) (Object) this, lvl, original);
     }
 
-    @WrapMethod(method = "isTreasureOnly", require = 1)
+    @WrapMethod(method = "isTreasureOnly")
     private boolean ec$isTreasureOnly(Operation<Boolean> original) {
         return EnchantmentHooks.isTreasureOnly((Enchantment) (Object) this, original);
     }
 
-    @WrapMethod(method = "isCurse", require = 1)
+    @WrapMethod(method = "isCurse")
     private boolean ec$isCurse(Operation<Boolean> original) {
         return EnchantmentHooks.isCurse((Enchantment) (Object) this, original);
     }
 
-    @WrapMethod(method = "isTradeable", require = 1)
+    @WrapMethod(method = "isTradeable")
     private boolean ec$isTradeable(Operation<Boolean> original) {
         return EnchantmentHooks.isTradeable((Enchantment) (Object) this, original);
     }
 
-    @WrapMethod(method = "isDiscoverable", require = 1)
+    @WrapMethod(method = "isDiscoverable")
     private boolean ec$isDiscoverable(Operation<Boolean> original) {
         return EnchantmentHooks.isDiscoverable((Enchantment) (Object) this, original);
     }
 
-    @WrapMethod(method = "isAllowedOnBooks", remap = false, require = 1)
+    @WrapMethod(method = "isAllowedOnBooks", remap = false)
     private boolean ec$isAllowedOnBooks(Operation<Boolean> original) {
         return EnchantmentHooks.isAllowedOnBooks((Enchantment) (Object) this, original);
     }
 
-    @WrapMethod(method = "isCompatibleWith", require = 1)
+    @WrapMethod(method = "isCompatibleWith")
     private boolean ec$isCompatibleWith(Enchantment other, Operation<Boolean> original) {
         return EnchantmentHooks.isCompatibleWith((Enchantment) (Object) this, other, original);
     }
 
-    @WrapMethod(method = "canEnchant", require = 1)
+    @WrapMethod(method = "canEnchant")
     private boolean ec$canEnchant(ItemStack stack, Operation<Boolean> original) {
         return EnchantmentHooks.canEnchantBase((Enchantment) (Object) this, stack, original);
     }
 
-    @WrapMethod(method = "canApplyAtEnchantingTable", remap = false, require = 1)
+    @WrapMethod(method = "canApplyAtEnchantingTable", remap = false)
     private boolean ec$canApplyAtEnchantingTable(ItemStack stack, Operation<Boolean> original) {
         return EnchantmentHooks.canApplyAtEnchantingTableBase((Enchantment) (Object) this, stack, original);
     }

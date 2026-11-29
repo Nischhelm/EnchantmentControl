@@ -34,15 +34,16 @@ public final class EarlyConfig {
         return config;
     }
 
-    public static boolean getBoolean(List<String> path, boolean defaultValue) {
+    public static Object get(List<String> path) {
         CommentedFileConfig cfg = get();
-        Object value = cfg == null ? null : cfg.get(path);
-        return value instanceof Boolean ? (Boolean) value : defaultValue;
+        return cfg == null ? null : cfg.get(path);
+    }
+
+    public static boolean getBoolean(List<String> path, boolean defaultValue) {
+        return get(path) instanceof Boolean value ? value : defaultValue;
     }
 
     public static List<?> getList(List<String> path) {
-        CommentedFileConfig cfg = get();
-        Object value = cfg == null ? null : cfg.get(path);
-        return value instanceof List ? (List<?>) value : Collections.emptyList();
+        return get(path) instanceof List<?> value ? value : Collections.emptyList();
     }
 }

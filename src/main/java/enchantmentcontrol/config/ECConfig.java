@@ -40,8 +40,6 @@ public class ECConfig {
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> ENCH_BLACKLIST_ANVIL;
     public static final ForgeConfigSpec.ConfigValue<UnmodifiableConfig> ITEM_TYPES_ANVIL;
 
-    public static final List<String> ENABLE_INJECTION_PATH = List.of("debug", "enableEnchantmentInjection");
-    public static final List<String> DISABLED_CLASSES_PATH = List.of("debug", "disabledClasses");
     public static final ForgeConfigSpec.BooleanValue PRINT_LOADED;
 
     static {
@@ -195,10 +193,9 @@ public class ECConfig {
         b.pop();
 
         b.comment("Debug Options").push("debug");
-        b.comment(
+        toggle(b, MixinToggle.ENCHANTMENT_INJECTION,
                 "Disable this to stop this mod from hooking into the code of all enchantment classes (vanilla and modded) that override the default behavior.",
-                "This is mainly meant for testing if this mod is responsible for a crash. Most features won't work properly without it."
-        ).worldRestart().define("enableEnchantmentInjection", true);
+                "This is mainly meant for testing if this mod is responsible for a crash. Most features won't work properly without it.");
         b.comment(
                 "Enchantment classes that should not be modified at all by this mod.",
                 "Use this if there are crashes when this mod tries to automatically modify some mods enchantments.",
@@ -209,6 +206,25 @@ public class ECConfig {
         b.pop();
 
         SPEC = b.build();
+
+        for (MixinToggle toggle : MixinToggle.values())
+            if (!SPEC.getValues().contains(toggle.path))
+                throw new IllegalStateException("Mixin toggle " + toggle + " is not defined at " + toggle.path);
+    }
+
+    /** Defines a mixin toggle at the current position of the builder, which has to match the toggle's path */
+    private static ForgeConfigSpec.BooleanValue toggle(ForgeConfigSpec.Builder b, MixinToggle toggle, String... comment) {
+        return b.comment(withRestartNote(comment)).worldRestart().define(toggle.key(), (boolean) toggle.defaultValue);
+    }
+
+    private static <E extends Enum<E>> ForgeConfigSpec.EnumValue<E> toggle(ForgeConfigSpec.Builder b, MixinToggle toggle, E defaultValue, String... comment) {
+        return b.comment(withRestartNote(comment)).worldRestart().defineEnum(toggle.key(), defaultValue);
+    }
+
+    private static String[] withRestartNote(String[] comment) {
+        String[] out = java.util.Arrays.copyOf(comment, comment.length + 1);
+        out[comment.length] = "(Mixin toggle, changes need a restart)";
+        return out;
     }
 
     public static void onReload() {
