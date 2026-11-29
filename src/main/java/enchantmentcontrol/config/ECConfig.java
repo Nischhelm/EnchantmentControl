@@ -288,7 +288,10 @@ public class ECConfig {
                 "This includes loot with enchant_with_levels (fishing, chests), enchanted gear of mobs and enchanted items sold by villagers"
         ).defineListAllowEmpty(List.of("levels"), ArrayList::new, o -> o instanceof String);
         LEVELS_IS_WHITELIST = b.comment("Treats the levels list as whitelist").define("levelsIsWhitelist", false);
-        BLACKLIST_TABLE = b.comment("The enchanting table will not roll enchantments in this list").defineListAllowEmpty(List.of("enchantingTable"), ArrayList::new, o -> o instanceof String);
+        BLACKLIST_TABLE = b.comment(
+                "The enchanting table will not roll enchantments in this list",
+                "Doesn't work with Apotheosis, its enchanting table uses the levels list instead"
+        ).defineListAllowEmpty(List.of("enchantingTable"), ArrayList::new, o -> o instanceof String);
         TABLE_IS_WHITELIST = b.comment("Treats the enchanting table list as whitelist").define("enchantingTableIsWhitelist", false);
         BLACKLIST_RANDOM = b.comment("Fully random enchantments (loot with enchant_randomly, like most chest books) will not use enchantments in this list").defineListAllowEmpty(List.of("random"), ArrayList::new, o -> o instanceof String);
         RANDOM_IS_WHITELIST = b.comment("Treats the random list as whitelist").define("randomIsWhitelist", false);
