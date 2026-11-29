@@ -4,6 +4,7 @@ import com.electronwill.nightconfig.core.Config;
 import com.electronwill.nightconfig.core.UnmodifiableConfig;
 import com.electronwill.nightconfig.toml.TomlFormat;
 import enchantmentcontrol.config.provider.IncompatibleConfigProvider;
+import enchantmentcontrol.config.provider.ItemTypeConfigProvider;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 import java.util.ArrayList;
@@ -20,10 +21,24 @@ public class ECConfig {
     public static final ForgeConfigSpec.BooleanValue PRINT_INFERRED;
     public static final ForgeConfigSpec.BooleanValue PRINT_INFERRED_EXPANDED;
     public static final ForgeConfigSpec.BooleanValue PRINT_INCOMPATS;
+    public static final ForgeConfigSpec.BooleanValue PRINT_TYPES;
     public static final List<String> CREATE_ENCHANTMENTS_PATH = List.of("firstSetup", "shouldCreateEnchantments");
 
     public static final ForgeConfigSpec.BooleanValue INCOMPAT_ENABLED;
     public static final ForgeConfigSpec.ConfigValue<UnmodifiableConfig> INCOMPAT_GROUPS;
+
+    public static final ForgeConfigSpec.BooleanValue ITEM_TYPES_ENABLED;
+    public static final ForgeConfigSpec.ConfigValue<UnmodifiableConfig> ITEM_TYPES_CUSTOM;
+    public static final ForgeConfigSpec.BooleanValue ALLOW_MODDED_ITEMS;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> ITEM_BLACKLIST;
+    public static final ForgeConfigSpec.BooleanValue GENERAL_ENABLED;
+    public static final ForgeConfigSpec.BooleanValue GENERAL_ALLOW_MODDED;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> ENCH_BLACKLIST_GENERAL;
+    public static final ForgeConfigSpec.ConfigValue<UnmodifiableConfig> ITEM_TYPES_GENERAL;
+    public static final ForgeConfigSpec.BooleanValue ANVIL_ENABLED;
+    public static final ForgeConfigSpec.BooleanValue ANVIL_ALLOW_MODDED;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> ENCH_BLACKLIST_ANVIL;
+    public static final ForgeConfigSpec.ConfigValue<UnmodifiableConfig> ITEM_TYPES_ANVIL;
 
     public static final List<String> ENABLE_INJECTION_PATH = List.of("debug", "enableEnchantmentInjection");
     public static final List<String> DISABLED_CLASSES_PATH = List.of("debug", "disabledClasses");
@@ -61,6 +76,18 @@ public class ECConfig {
                 "",
                 "WARNING: this will overwrite your current incompatible.groups setup!"
         ).define("printIncompats", true);
+        PRINT_TYPES = b.comment(
+                "!Disables itself after a one time use!",
+                "",
+                "If enabled, during startup this mod will check what items every enchant allows and print the result out into itemTypes.general.types and itemTypes.anvil.types.",
+                "This mod overrides the default item type system, so removing an enchant from the item types will actually disallow it, except if there is allowed modded behavior interfering.",
+                "Note: this system tries to be helpful and infers a bit more info than it needs to (the anvil section could be empty as that's all modded behavior, so removing these entries won't do anything).",
+                "It is not able to find and translate every single modded behavior, and might even mistranslate rare modded application rules.",
+                "So if you want full control (allowModdedEnchantmentBehaviors = false) you will have to figure out those rules and translate them to custom item types yourself.",
+                "This step should be re-done every time a new mod with enchantments is added to a modpack, to keep its inherent types.",
+                "",
+                "WARNING: this will overwrite your current itemTypes.general.types and itemTypes.anvil.types!"
+        ).define("printTypes", true);
         b.comment(
                 "Property jsons for enchantments found in /config/enchantmentcontrol/enchantments/... that are unknown in game will be created and filled with the given properties.",
                 "Unset rarity defaults to COMMON, category to BREAKABLE and slots to all slots. Everything else uses the vanilla Enchantment defaults.",
@@ -78,6 +105,93 @@ public class ECConfig {
                 "Warning: this mod takes full control of enchantments incompatibilities with each other",
                 "  so run the first setup every time you add mods that have enchants, then compare with what you set up to stay up to date"
         ).define(List.of("groups"), ECConfig::newTable, o -> o instanceof UnmodifiableConfig);
+        b.pop();
+
+        b.comment("What enchantment goes on which item?").push("itemTypes");
+        ITEM_TYPES_ENABLED = b.comment("Global Toggle to disable the entire item types category").define("enabled", true);
+        ALLOW_MODDED_ITEMS = b.comment(
+                "Some modded items only pretend to be a specific item type without actually being one, by overriding which enchantments they accept.",
+                "Enabling this toggle will make the category item types (SWORD, ARMOR, BOW, ...) match those too.",
+                "Disabling will instead only look at the actual checks of each EnchantmentCategory (like SWORD = has to be a SwordItem) to match.",
+                "It is closer to an unmodified experience if you keep this enabled. Disable it if you want full control over what enchants go on which items using custom types.",
+                "Custom item types, ANY and the class based types (AXE, PICKAXE, ...) never ask the item."
+        ).define("allowModdedItemBehaviors", true);
+        ITEM_BLACKLIST = b.comment(
+                "Items listed here will run against what is set in allowModdedItemBehaviors:",
+                " - If modded behaviors are generally allowed, items listed here will not have their modded behavior allowed",
+                " - If modded behaviors are generally disallowed, items listed here will have their modded behavior be allowed anyway"
+        ).defineListAllowEmpty(List.of("moddedItemBlacklist"), ArrayList::new, o -> o instanceof String);
+        ITEM_TYPES_CUSTOM = b.comment(
+                "Enchantments are allowed on items using item types. Define custom item types here.",
+                "Pattern: [itemTypes.customTypes.MY_TYPE] with type = \"TAG\" and values = [\"forge:tools/knives\", ...]",
+                "Available types:",
+                "  EXACT: matches item ids exactly",
+                "  MODID: matches all items of the given modids",
+                "  REGEX: matches item ids against regexes",
+                "  CLASS: matches items that have one of the given classes in their java inheritance hierarchy, like net.minecraft.world.item.SwordItem",
+                "  TAG: matches items with one of the given item tags"
+        ).define(List.of("customTypes"), ECConfig::newTable, o -> o instanceof UnmodifiableConfig);
+
+        b.comment(
+                "Whenever enchantments are checked against items to possibly apply the enchantment, the rules in here are checked, to a modifiably varying degree.",
+                "Order of checks:",
+                " Enchanting table (and everything else that isn't the anvil):",
+                "  1. inverted (!) types in general.types -> disallowed",
+                "  2. enchantment overrides the check itself and is allowed modded behavior -> its own rules decide",
+                "  3. otherwise general.types decide",
+                " Anvil (and /enchant command):",
+                "  1. inverted (!) types in anvil.types -> disallowed",
+                "  2. inverted (!) types in general.types -> disallowed, unless a type in anvil.types matches",
+                "  3. enchantment overrides the check itself and is allowed modded behavior -> its own rules decide",
+                "  4. otherwise anvil.types or the enchanting table check decide"
+        ).push("general");
+        GENERAL_ENABLED = b.comment("Global Toggle to disable the entire general item types category").define("enabled", true);
+        GENERAL_ALLOW_MODDED = b.comment(
+                "Some enchantments come with their own item applicability rules (vanilla example: Sharpness is allowed on axes in the anvil).",
+                "For such enchantments, enabling this toggle will let these rules decide instead of general.types.",
+                " This only matters for enchantments that actually override canApplyAtEnchantingTable, all others always use general.types.",
+                " The enchantment's own rules can allow and disallow items, regardless of what the types say.",
+                " If those rules fall back to the default check, general.types are used in its place.",
+                "Disabling will instead only use general.types to match.",
+                "Note: inverted types (!TYPE) still apply, they will disallow matching items even if the custom behavior would allow them"
+        ).define("allowModdedEnchantmentBehaviors", true);
+        ENCH_BLACKLIST_GENERAL = b.comment(
+                "Enchantments listed here will run against what is set in allowModdedEnchantmentBehaviors:",
+                " - If modded behaviors are generally allowed, enchants listed here will not have their modded behavior allowed",
+                " - If modded behaviors are generally disallowed, enchants listed here will have their modded behavior be allowed anyway"
+        ).defineListAllowEmpty(List.of("moddedEnchantmentBlacklist"), ArrayList::new, o -> o instanceof String);
+        ITEM_TYPES_GENERAL = b.comment(
+                "Item type name and a list of enchantments that can generally go on items with this type",
+                " Pattern: \"TYPE\" = [\"modid:enchid\", ...]",
+                " You can also invert item type matches by adding a \"!\" in front of the type name, like \"!SWORD\"",
+                " This will disallow any item that matches the given type from using the given enchantments, both here and in the anvil, regardless of any custom behavior",
+                " (in the anvil, matching anvil.types can re-allow it)"
+        ).define(List.of("types"), ECConfig::newTable, o -> o instanceof UnmodifiableConfig);
+        b.pop();
+
+        b.comment(
+                "This is checked when an enchantment is applied to an item using the anvil or the /enchant command (java internal: canEnchant)",
+                "The behavior in here is added on top of the general behavior, if enchantments don't change that up (and they are allowed to)"
+        ).push("anvil");
+        ANVIL_ENABLED = b.comment("Global Toggle to disable the entire anvil-specific item types category").define("enabled", true);
+        ANVIL_ALLOW_MODDED = b.comment(
+                "Same as general.allowModdedEnchantmentBehaviors but specifically for the anvil and /enchant command.",
+                "Overriding this check is pretty common for mods, so allowing this is a good idea.",
+                " Even vanilla does it, to allow Sharpness, Smite & Bane of Arthropods on axes, Efficiency on shears and Thorns on all armor pieces",
+                "Disable this only if you want total control, then only anvil.types are used, on top of whatever behavior happens in general"
+        ).define("allowModdedEnchantmentBehaviors", true);
+        ENCH_BLACKLIST_ANVIL = b.comment(
+                "Enchantments listed here will run against what is set in allowModdedEnchantmentBehaviors:",
+                " - If modded behaviors are generally allowed, enchants listed here will not have their modded behavior allowed",
+                " - If modded behaviors are generally disallowed, enchants listed here will have their modded behavior be allowed anyway"
+        ).defineListAllowEmpty(List.of("moddedEnchantmentBlacklist"), ArrayList::new, o -> o instanceof String);
+        ITEM_TYPES_ANVIL = b.comment(
+                "Item type name and a list of enchantments that can go on items with this type when using the anvil (and the /enchant command), additionally to general.types",
+                " Any type name from general.types and customTypes can be used here too, including inverted (!) ones.",
+                " Inverted types disallow matching items in the anvil regardless of any custom behavior",
+                " Matching types here can re-allow items in the anvil that are disallowed by inverted types in general.types"
+        ).define(List.of("types"), ECConfig::newTable, o -> o instanceof UnmodifiableConfig);
+        b.pop();
         b.pop();
 
         b.comment("Debug Options").push("debug");
@@ -99,6 +213,7 @@ public class ECConfig {
 
     public static void onReload() {
         IncompatibleConfigProvider.reload();
+        ItemTypeConfigProvider.reload();
     }
 
     public static Config newTable() {

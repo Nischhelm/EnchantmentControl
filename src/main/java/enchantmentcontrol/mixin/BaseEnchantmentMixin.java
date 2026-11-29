@@ -7,6 +7,7 @@ import enchantmentcontrol.util.mixinwrapper.IEnchantmentPropertySetter;
 import enchantmentcontrol.util.mixinwrapper.IOriginalEnchantmentProperties;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import org.spongepowered.asm.mixin.Final;
@@ -89,6 +90,16 @@ public abstract class BaseEnchantmentMixin implements IEnchantmentPropertySetter
     @WrapMethod(method = "isCompatibleWith", require = 1)
     private boolean ec$isCompatibleWith(Enchantment other, Operation<Boolean> original) {
         return EnchantmentHooks.isCompatibleWith((Enchantment) (Object) this, other, original);
+    }
+
+    @WrapMethod(method = "canEnchant", require = 1)
+    private boolean ec$canEnchant(ItemStack stack, Operation<Boolean> original) {
+        return EnchantmentHooks.canEnchantBase((Enchantment) (Object) this, stack, original);
+    }
+
+    @WrapMethod(method = "canApplyAtEnchantingTable", remap = false, require = 1)
+    private boolean ec$canApplyAtEnchantingTable(ItemStack stack, Operation<Boolean> original) {
+        return EnchantmentHooks.canApplyAtEnchantingTableBase((Enchantment) (Object) this, stack, original);
     }
 
     @Override

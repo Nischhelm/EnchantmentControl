@@ -5,6 +5,7 @@ import enchantmentcontrol.config.ECConfig;
 import enchantmentcontrol.config.EarlyConfig;
 import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoConfigReader;
 import enchantmentcontrol.config.provider.IncompatibleConfigProvider;
+import enchantmentcontrol.config.provider.ItemTypeConfigProvider;
 import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoInferrerWriter;
 import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoWriter;
 import enchantmentcontrol.enchantment.JsonEnchantment;
@@ -71,6 +72,12 @@ public class EnchantmentControl {
                 ECConfig.PRINT_INCOMPATS.set(false);
             }
             IncompatibleConfigProvider.reload();
+
+            if (ECConfig.PRINT_TYPES.get()) {
+                ItemTypeConfigProvider.printDefaultItemTypes();
+                ECConfig.PRINT_TYPES.set(false);
+            }
+            ItemTypeConfigProvider.reload();
 
             ECConfig.SPEC.save();
             loadingComplete = true;

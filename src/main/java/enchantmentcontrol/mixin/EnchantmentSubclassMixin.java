@@ -6,6 +6,7 @@ import enchantmentcontrol.core.EnchantmentHooks;
 import enchantmentcontrol.core.EnchantmentTargetsPlaceholder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import org.spongepowered.asm.mixin.Mixin;
@@ -63,6 +64,16 @@ public abstract class EnchantmentSubclassMixin extends Enchantment {
     @WrapMethod(method = {"isDiscoverable()Z", "m_6592_()Z"}, remap = false)
     private boolean ec$isDiscoverable(Operation<Boolean> original) {
         return EnchantmentHooks.isDiscoverable(this, original);
+    }
+
+    @WrapMethod(method = {"canEnchant(Lnet/minecraft/world/item/ItemStack;)Z", "m_6081_(Lnet/minecraft/world/item/ItemStack;)Z"}, remap = false)
+    private boolean ec$canEnchant(ItemStack stack, Operation<Boolean> original) {
+        return EnchantmentHooks.canEnchant(this, stack, original);
+    }
+
+    @WrapMethod(method = "canApplyAtEnchantingTable(Lnet/minecraft/world/item/ItemStack;)Z", remap = false)
+    private boolean ec$canApplyAtEnchantingTable(ItemStack stack, Operation<Boolean> original) {
+        return EnchantmentHooks.canApplyAtEnchantingTable(this, stack, original);
     }
 
     @WrapMethod(method = "isAllowedOnBooks()Z", remap = false)
