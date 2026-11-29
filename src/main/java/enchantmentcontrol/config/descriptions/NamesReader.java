@@ -36,6 +36,7 @@ public class NamesReader {
                 if(split.length < 2) continue;
                 String enchid = split[0].trim();
                 String translatedName = split[1].trim();
+                if(translatedName.isEmpty()) continue;
                 Enchantment ench = Enchantment.getEnchantmentByLocation(enchid);
                 if(ench == null) continue;
 
