@@ -3,6 +3,7 @@ package enchantmentcontrol.config;
 import com.electronwill.nightconfig.core.Config;
 import com.electronwill.nightconfig.core.UnmodifiableConfig;
 import com.electronwill.nightconfig.toml.TomlFormat;
+import enchantmentcontrol.config.provider.BlacklistConfigProvider;
 import enchantmentcontrol.config.provider.IncompatibleConfigProvider;
 import enchantmentcontrol.config.provider.ItemTypeConfigProvider;
 import enchantmentcontrol.util.AnvilCostUtil;
@@ -72,6 +73,16 @@ public class ECConfig {
     public static final ForgeConfigSpec.BooleanValue BLOOD_ANVIL_ALLOW_UNAPPLICABLE;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> BLOOD_ANVIL_BLACKLIST;
     public static final ForgeConfigSpec.BooleanValue BLOOD_ANVIL_AS_WHITELIST;
+
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> BLACKLIST_LIBRARIAN;
+    public static final ForgeConfigSpec.BooleanValue LIBRARIAN_IS_WHITELIST;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> BLACKLIST_LEVELS;
+    public static final ForgeConfigSpec.BooleanValue LEVELS_IS_WHITELIST;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> BLACKLIST_TABLE;
+    public static final ForgeConfigSpec.BooleanValue TABLE_IS_WHITELIST;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> BLACKLIST_RANDOM;
+    public static final ForgeConfigSpec.BooleanValue RANDOM_IS_WHITELIST;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> DISABLED_ENCHANTMENTS;
 
     public static final ForgeConfigSpec.IntValue ETABLE_MAX_LVL;
     public static final ForgeConfigSpec.DoubleValue RE_ENCHANT_SKIP_CHANCE;
@@ -241,6 +252,27 @@ public class ECConfig {
                 " Matching types here can re-allow items in the anvil that are disallowed by inverted types in general.types"
         ).define(List.of("types"), ECConfig::newTable, o -> o instanceof UnmodifiableConfig);
         b.pop();
+        b.pop();
+
+        b.comment(
+                "Blacklists for enchantments from various sources (or entirely)",
+                "Single enchantments can also be made untradeable / undiscoverable via \"isTradeable\" and \"isDiscoverable\" in their jsons"
+        ).push("blacklists");
+        BLACKLIST_LIBRARIAN = b.comment("Librarians will not offer enchanted books with enchantments in this list").defineListAllowEmpty(List.of("librarian"), ArrayList::new, o -> o instanceof String);
+        LIBRARIAN_IS_WHITELIST = b.comment("Treats the librarian list as whitelist").define("librarianIsWhitelist", false);
+        BLACKLIST_LEVELS = b.comment(
+                "Enchanting with levels outside of the enchanting table will not roll enchantments in this list.",
+                "This includes loot with enchant_with_levels (fishing, chests), enchanted gear of mobs and enchanted items sold by villagers"
+        ).defineListAllowEmpty(List.of("levels"), ArrayList::new, o -> o instanceof String);
+        LEVELS_IS_WHITELIST = b.comment("Treats the levels list as whitelist").define("levelsIsWhitelist", false);
+        BLACKLIST_TABLE = b.comment("The enchanting table will not roll enchantments in this list").defineListAllowEmpty(List.of("enchantingTable"), ArrayList::new, o -> o instanceof String);
+        TABLE_IS_WHITELIST = b.comment("Treats the enchanting table list as whitelist").define("enchantingTableIsWhitelist", false);
+        BLACKLIST_RANDOM = b.comment("Fully random enchantments (loot with enchant_randomly, like most chest books) will not use enchantments in this list").defineListAllowEmpty(List.of("random"), ArrayList::new, o -> o instanceof String);
+        RANDOM_IS_WHITELIST = b.comment("Treats the random list as whitelist").define("randomIsWhitelist", false);
+        DISABLED_ENCHANTMENTS = b.comment(
+                "Enchantments in this list are disabled: they never get rolled or offered anywhere and can't be applied in the anvil, enchanting table or with /enchant.",
+                "They still exist, so items that already have them keep them."
+        ).defineListAllowEmpty(List.of("disabled"), ArrayList::new, o -> o instanceof String);
         b.pop();
 
         b.comment("Options for anvil mechanics").push("anvil");
@@ -433,6 +465,7 @@ public class ECConfig {
     public static void onReload() {
         IncompatibleConfigProvider.reload();
         ItemTypeConfigProvider.reload();
+        BlacklistConfigProvider.reload();
         UniversalRepairUtil.reload();
     }
 

@@ -5,6 +5,7 @@ import enchantmentcontrol.bloodanvil.BloodAnvil;
 import enchantmentcontrol.config.ECConfig;
 import enchantmentcontrol.config.EarlyConfig;
 import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoConfigReader;
+import enchantmentcontrol.config.provider.BlacklistConfigProvider;
 import enchantmentcontrol.config.provider.IncompatibleConfigProvider;
 import enchantmentcontrol.config.provider.ItemTypeConfigProvider;
 import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoInferrerWriter;
@@ -93,6 +94,7 @@ public class EnchantmentControl {
                 ECConfig.PRINT_TYPES.set(false);
             }
             ItemTypeConfigProvider.reload();
+            BlacklistConfigProvider.reload();
 
             ECConfig.SPEC.save();
             loadingComplete = true;

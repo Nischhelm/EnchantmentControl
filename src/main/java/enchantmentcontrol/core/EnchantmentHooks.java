@@ -3,6 +3,7 @@ package enchantmentcontrol.core;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import enchantmentcontrol.EnchantmentControl;
 import enchantmentcontrol.config.ECConfig;
+import enchantmentcontrol.config.provider.BlacklistConfigProvider;
 import enchantmentcontrol.config.provider.IncompatibleConfigProvider;
 import enchantmentcontrol.config.provider.ItemTypeConfigProvider;
 import enchantmentcontrol.util.EnchantmentInfo;
@@ -56,16 +57,19 @@ public class EnchantmentHooks {
 
     public static boolean isTradeable(Enchantment ench, Operation<Boolean> original) {
         EnchantmentInfo info = EnchantmentInfo.get(ench);
-        return info != null && info.isTradeable != null ? info.isTradeable : original.call();
+        boolean tradeable = info != null && info.isTradeable != null ? info.isTradeable : original.call();
+        return tradeable && BlacklistConfigProvider.isTradeable(ench);
     }
 
     public static boolean isDiscoverable(Enchantment ench, Operation<Boolean> original) {
         EnchantmentInfo info = EnchantmentInfo.get(ench);
-        return info != null && info.isDiscoverable != null ? info.isDiscoverable : original.call();
+        boolean discoverable = info != null && info.isDiscoverable != null ? info.isDiscoverable : original.call();
+        return discoverable && BlacklistConfigProvider.isDiscoverable(ench);
     }
 
     public static boolean isAllowedOnBooks(Enchantment ench, Operation<Boolean> original) {
         EnchantmentInfo info = EnchantmentInfo.get(ench);
+        if (BlacklistConfigProvider.isDisabled(ench)) return false;
         return info != null && info.isAllowedOnBooks != null ? info.isAllowedOnBooks : original.call();
     }
 
@@ -82,6 +86,7 @@ public class EnchantmentHooks {
 
     /** canEnchant: anvil and /enchant command */
     public static boolean canEnchant(Enchantment ench, ItemStack stack, Operation<Boolean> original) {
+        if (BlacklistConfigProvider.isDisabled(ench)) return false;
         if (!itemTypesActive()) return original.call(stack);
         if (ItemTypeConfigProvider.isDenied(ench, stack, true)) return false;
         if (ItemTypeConfigProvider.shouldYieldToModdedBehavior(ench, true) || !ECConfig.ANVIL_ENABLED.get()) return original.call(stack);
@@ -91,6 +96,7 @@ public class EnchantmentHooks {
 
     /** Base Enchantment class has no own rules to yield to, its default is the enchanting table check */
     public static boolean canEnchantBase(Enchantment ench, ItemStack stack, Operation<Boolean> original) {
+        if (BlacklistConfigProvider.isDisabled(ench)) return false;
         if (!itemTypesActive()) return original.call(stack);
         if (ItemTypeConfigProvider.isDenied(ench, stack, true)) return false;
         if (!ECConfig.ANVIL_ENABLED.get()) return original.call(stack);
@@ -99,6 +105,7 @@ public class EnchantmentHooks {
 
     /** canApplyAtEnchantingTable: everything that isn't the anvil */
     public static boolean canApplyAtEnchantingTable(Enchantment ench, ItemStack stack, Operation<Boolean> original) {
+        if (BlacklistConfigProvider.isDisabled(ench)) return false;
         if (!itemTypesActive()) return original.call(stack);
         if (ItemTypeConfigProvider.isDenied(ench, stack, false)) return false;
         if (ItemTypeConfigProvider.shouldYieldToModdedBehavior(ench, false) || !ECConfig.GENERAL_ENABLED.get()) return original.call(stack);
@@ -107,6 +114,7 @@ public class EnchantmentHooks {
 
     /** Base Enchantment class: never yields to modded behavior */
     public static boolean canApplyAtEnchantingTableBase(Enchantment ench, ItemStack stack, Operation<Boolean> original) {
+        if (BlacklistConfigProvider.isDisabled(ench)) return false;
         if (!itemTypesActive() || !ECConfig.GENERAL_ENABLED.get()) return original.call(stack);
         return !ItemTypeConfigProvider.isDenied(ench, stack, false) && ItemTypeConfigProvider.canItemApply(ench, stack, false);
     }

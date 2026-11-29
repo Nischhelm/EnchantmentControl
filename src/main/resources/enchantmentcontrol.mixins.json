@@ -23,6 +23,8 @@
     "anvil.AnvilMenuMixin_UniversalRepair",
     "anvil.AnvilMenuMixin_ZeroCostIfUnchanged",
     "anvil.EnchantCommandMixin_CreativeItemCheck",
+    "blacklist.EnchantRandomlyFunctionMixin_Blacklist",
+    "blacklist.EnchantmentMenuMixin_BlacklistSource",
     "etable.AnvilMenuMixin_ReEnchant",
     "etable.EnchantmentHelperMixin_MaxLevel",
     "etable.EnchantmentMenuMixin_AlwaysReroll",
