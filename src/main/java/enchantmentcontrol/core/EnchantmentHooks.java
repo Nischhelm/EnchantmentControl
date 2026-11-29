@@ -1,6 +1,9 @@
 package enchantmentcontrol.core;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import enchantmentcontrol.EnchantmentControl;
+import enchantmentcontrol.config.ECConfig;
+import enchantmentcontrol.config.provider.IncompatibleConfigProvider;
 import enchantmentcontrol.util.EnchantmentInfo;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -62,5 +65,12 @@ public class EnchantmentHooks {
     public static boolean isAllowedOnBooks(Enchantment ench, Operation<Boolean> original) {
         EnchantmentInfo info = EnchantmentInfo.get(ench);
         return info != null && info.isAllowedOnBooks != null ? info.isAllowedOnBooks : original.call();
+    }
+
+    // -------- APPLICABILITY --------
+
+    public static boolean isCompatibleWith(Enchantment ench, Enchantment other, Operation<Boolean> original) {
+        if (!EnchantmentControl.loadingComplete || !ECConfig.INCOMPAT_ENABLED.get()) return original.call(other);
+        return ench != other && IncompatibleConfigProvider.areCompatible(ench, other);
     }
 }

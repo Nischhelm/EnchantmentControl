@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import enchantmentcontrol.config.ECConfig;
 import enchantmentcontrol.config.EarlyConfig;
 import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoConfigReader;
+import enchantmentcontrol.config.provider.IncompatibleConfigProvider;
 import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoInferrerWriter;
 import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoWriter;
 import enchantmentcontrol.enchantment.JsonEnchantment;
@@ -64,6 +65,12 @@ public class EnchantmentControl {
                 ECConfig.PRINT_INFERRED.set(false);
             }
             if (ECConfig.PRINT_LOADED.get()) EnchantmentInfoWriter.printLoaded();
+
+            if (ECConfig.PRINT_INCOMPATS.get()) {
+                IncompatibleConfigProvider.printDefaultIncompatibilities();
+                ECConfig.PRINT_INCOMPATS.set(false);
+            }
+            IncompatibleConfigProvider.reload();
 
             ECConfig.SPEC.save();
             loadingComplete = true;

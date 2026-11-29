@@ -86,6 +86,11 @@ public abstract class BaseEnchantmentMixin implements IEnchantmentPropertySetter
         return EnchantmentHooks.isAllowedOnBooks((Enchantment) (Object) this, original);
     }
 
+    @WrapMethod(method = "isCompatibleWith", require = 1)
+    private boolean ec$isCompatibleWith(Enchantment other, Operation<Boolean> original) {
+        return EnchantmentHooks.isCompatibleWith((Enchantment) (Object) this, other, original);
+    }
+
     @Override
     public void ec$setSlots(EquipmentSlot... slots) {
         this.slots = slots;
