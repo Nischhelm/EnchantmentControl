@@ -31,6 +31,7 @@
     "etable.EnchantmentMenuMixin_ReEnchant",
     "etable.EnchantmentTableBlockMixin_NoAirRequirement",
     "etable.PlayerAccessor",
+    "various.EnchantmentMixin_LevelDisplay",
     "various.ItemStackMixin_FirstEnchantUnderlined"
   ],
   "client": [

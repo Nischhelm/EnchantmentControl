@@ -439,6 +439,9 @@ public class ECConfig {
 
         b.comment("Various options that don't fit anywhere else").push("various");
         toggle(b, MixinToggle.FIRST_ENCHANT_UNDERLINED, "In tooltips of items with more than one enchantment, the first one is underlined");
+        toggle(b, MixinToggle.FIX_LEVEL_DISPLAY,
+                "Displays enchantment levels without a lang entry (vanilla only has 1-10) as numbers, instead of \"enchantment.level.11\".",
+                "Levels with a lang entry keep using it, so resource packs can still change them");
         b.pop();
 
         b.comment("Mod compatibility").push("compat");
