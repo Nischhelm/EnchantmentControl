@@ -5,6 +5,7 @@ import com.electronwill.nightconfig.core.UnmodifiableConfig;
 import com.electronwill.nightconfig.toml.TomlFormat;
 import enchantmentcontrol.config.provider.IncompatibleConfigProvider;
 import enchantmentcontrol.config.provider.ItemTypeConfigProvider;
+import enchantmentcontrol.util.AnvilCostUtil;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 import java.util.ArrayList;
@@ -41,6 +42,13 @@ public class ECConfig {
     public static final ForgeConfigSpec.ConfigValue<UnmodifiableConfig> ITEM_TYPES_ANVIL;
 
     public static final ForgeConfigSpec.BooleanValue PRINT_LOADED;
+
+    public static final ForgeConfigSpec.EnumValue<AnvilCostUtil.ScalingType> SCALING_TYPE;
+    public static final ForgeConfigSpec.DoubleValue SCALING_FACTOR;
+    public static final ForgeConfigSpec.EnumValue<AnvilCostUtil.ComboType> COMBINATION_TYPE;
+    public static final ForgeConfigSpec.BooleanValue TOOLTIP_ENABLED;
+    public static final ForgeConfigSpec.BooleanValue TOOLTIP_EVERYWHERE;
+    public static final ForgeConfigSpec.BooleanValue TOOLTIP_ON_SHIFT;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -206,6 +214,45 @@ public class ECConfig {
         toggle(b, MixinToggle.NO_XP_COSTS,
                 "If enabled, using the anvil will never require or cost any XP. The XP cost isn't displayed anymore either.",
                 "Note: the prior work penalty (\"RepairCost\") of items still increases as usual and items can still become \"Too Expensive!\" if enabled. You can disable these separately.");
+
+        b.comment("Options for the prior work penalty (\"RepairCost\"), the additional XP cost items accumulate every time they are used in the anvil").push("priorWorkPenalty");
+        toggle(b, MixinToggle.CHANGE_SCALING, "Main toggle for scalingType, scalingFactor and combinationType to be applied");
+        SCALING_TYPE = b.comment(
+                "How the prior work penalty scales with increased uses of the anvil",
+                "Available Types:",
+                "  EXPONENTIAL (a^n) - 1: Default system, possibly with modified scaling factor. Every use multiplies the current cost by the given factor (-1)",
+                "  QUADRATIC (a x n²): Less steep increase on more uses. With a factor of 1 it's similar to exponential but doesn't go as crazy for higher uses",
+                "  LINEAR (a x n): Slow increase. Every use adds the given factor to the current cost.",
+                "  CONST (a): No increase. Items that have been used in the anvil previously will have a fixed additional cost of the given factor. Items never used in the anvil before will have no additional cost.",
+                "In all of those, a is the scalingFactor defined here and n is the current use count",
+                "Personal suggestion to use QUADRATIC with factor 1. Extremely close to default for anvil uses of 0-5, noticeably less crazy increase for higher uses",
+                "Default: 0, 1, 3, 7, 15, 31, 63, 127, 255, 512, 1023",
+                "Suggested quadratic: 0, 1, 4, 9, 16, 25, 36, 49, 64, 81, 100",
+                "Requires changeScaling"
+        ).defineEnum("scalingType", AnvilCostUtil.ScalingType.EXPONENTIAL);
+        SCALING_FACTOR = b.comment(
+                "Scaling factor \"a\" used in combination with the scalingType defined here.",
+                "Default is EXPONENTIAL with a factor of 2",
+                "Requires changeScaling"
+        ).defineInRange("scalingFactor", 2.0, Float.MIN_VALUE, Float.MAX_VALUE);
+        COMBINATION_TYPE = b.comment(
+                "How the prior work penalty of two items that are combined in the anvil get combined for the resulting item",
+                "  MAX: The default system. The resulting item will use the bigger penalty of the two ingredient items (+1 use)",
+                "  SUM: Will add up the two items penalties (+1 use)",
+                "  AVERAGE: Will average the two items penalties (+1 use)",
+                "  MIN: Will take the smaller penalty of the two ingredient items (+1 use). Probably not a great idea to use this one but who knows.",
+                "Note: This also applies to the anvil use COUNT used to calculate the penalty",
+                "Requires changeScaling"
+        ).defineEnum("combinationType", AnvilCostUtil.ComboType.MAX);
+        toggle(b, MixinToggle.FREE_BOOK_COMBINATION, "If enabled, combining two enchanted books that each have the same single enchantment at the same lvl (Prot 3 + Prot 3 = Prot 4) doesn't add a prior work penalty");
+        toggle(b, MixinToggle.NO_INCREASE_ON_REPAIRS, "If enabled, using the anvil on an item without modifying its enchantments (repair with item or material, renames) will not increase its prior work penalty");
+
+        b.comment("Options for the tooltip showing how often an item has been used in the anvil").push("tooltip");
+        TOOLTIP_ENABLED = b.comment("When in the anvil gui, adds a tooltip to items with a prior work penalty to indicate how often they have been used at the anvil already. Only in advanced mode = F3+H").define("enabled", true);
+        TOOLTIP_EVERYWHERE = b.comment("When enabled, the anvil use tooltip will be shown everywhere, not just in the anvil GUI").define("showEverywhere", false);
+        TOOLTIP_ON_SHIFT = b.comment("When enabled, the anvil use tooltip will be shown when pressing Shift instead of requiring advanced mode (F3+H)").define("onShiftKey", false);
+        b.pop();
+        b.pop();
         b.pop();
         b.pop();
 

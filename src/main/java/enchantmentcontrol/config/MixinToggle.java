@@ -14,7 +14,10 @@ public enum MixinToggle {
     NO_COST_IF_UNCHANGED(List.of("anvil", "costs", "noCostIfUnchanged"), false, "anvil.AnvilMenuMixin_ZeroCostIfUnchanged"),
     FREE_RENAMES(List.of("anvil", "costs", "freeRenames"), false, "anvil.AnvilMenuMixin_FreeRename"),
     FREE_REPAIRS(List.of("anvil", "costs", "freeRepairs"), false, "anvil.AnvilMenuMixin_FreeRepair"),
-    NO_XP_COSTS(List.of("anvil", "costs", "noXPCosts"), false, "anvil.AnvilMenuMixin_NoXPCost", "anvil.AnvilScreenMixin_NoXPCost");
+    NO_XP_COSTS(List.of("anvil", "costs", "noXPCosts"), false, "anvil.AnvilMenuMixin_NoXPCost", "anvil.AnvilScreenMixin_NoXPCost"),
+    CHANGE_SCALING(List.of("anvil", "costs", "priorWorkPenalty", "changeScaling"), false, "anvil.AnvilMenuMixin_RepairCostScaling"),
+    FREE_BOOK_COMBINATION(List.of("anvil", "costs", "priorWorkPenalty", "freeBookCombination"), false, "anvil.AnvilMenuMixin_FreeBookCombo"),
+    NO_INCREASE_ON_REPAIRS(List.of("anvil", "costs", "priorWorkPenalty", "noIncreaseOnRepairs"), false, "anvil.AnvilMenuMixin_NoPriceIncrease");
 
     public static final List<String> DISABLED_CLASSES_PATH = List.of("debug", "disabledClasses");
 

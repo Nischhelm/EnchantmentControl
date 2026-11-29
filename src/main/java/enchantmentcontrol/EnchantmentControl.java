@@ -10,7 +10,11 @@ import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoInferrerWri
 import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoWriter;
 import enchantmentcontrol.enchantment.JsonEnchantment;
 import enchantmentcontrol.util.EnchantmentInfo;
+import enchantmentcontrol.handler.AnvilUseTooltipHandler;
 import net.minecraft.core.registries.Registries;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -38,6 +42,9 @@ public class EnchantmentControl {
         modBus.addListener(EventPriority.LOWEST, this::onRegister);
         modBus.addListener(this::onLoadComplete);
         modBus.addListener(this::onConfigReload);
+
+        if (FMLEnvironment.dist == Dist.CLIENT)
+            MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, AnvilUseTooltipHandler::onItemTooltip);
 
         EnchantmentInfoConfigReader.read();
     }

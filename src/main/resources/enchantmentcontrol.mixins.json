@@ -9,10 +9,13 @@
     "BaseEnchantmentMixin",
     "EnchantmentAccessor",
     "EnchantmentSubclassMixin",
+    "anvil.AnvilMenuMixin_FreeBookCombo",
     "anvil.AnvilMenuMixin_FreeRename",
     "anvil.AnvilMenuMixin_FreeRepair",
     "anvil.AnvilMenuMixin_NoExpensive",
+    "anvil.AnvilMenuMixin_NoPriceIncrease",
     "anvil.AnvilMenuMixin_NoXPCost",
+    "anvil.AnvilMenuMixin_RepairCostScaling",
     "anvil.AnvilMenuMixin_ZeroCostIfUnchanged"
   ],
   "client": [
