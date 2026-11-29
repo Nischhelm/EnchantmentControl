@@ -5,5 +5,15 @@
   "tooltip.enchantmentcontrol.anvil_uses.singular": " %d Anvil use (%d)",
   "tooltip.enchantmentcontrol.anvil_uses": " %d Anvil uses (%d)",
   "tooltip.enchantmentcontrol.enchant_count.full": " Enchanted fully",
-  "tooltip.enchantmentcontrol.enchant_count": " Enchanted %d / %d times"
+  "tooltip.enchantmentcontrol.enchant_count": " Enchanted %d / %d times",
+  "jei.enchantmentcontrol.treasure": "Treasure",
+  "jei.enchantmentcontrol.curse": "Curse",
+  "jei.enchantmentcontrol.incompatible": "Incompatible: %s",
+  "jei.enchantmentcontrol.item_types": "On Items: %s",
+  "jei.enchantmentcontrol.item_types.anvil": "Only Anvil: %s",
+  "jei.enchantmentcontrol.slots": "Slots: %s",
+  "jei.enchantmentcontrol.price": "XP: %s, Emeralds: %s-%s",
+  "jei.enchantmentcontrol.enchantability": "Enchantability: %s (%s)",
+  "jei.enchantmentcontrol.enchantability.normal": "Enchantability: %s",
+  "jei.enchantmentcontrol.enchantability.broken": "No Enchantability Range"
 }

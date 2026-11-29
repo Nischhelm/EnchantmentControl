@@ -84,6 +84,16 @@ public class ECConfig {
     public static final ForgeConfigSpec.BooleanValue RANDOM_IS_WHITELIST;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> DISABLED_ENCHANTMENTS;
 
+    public static final ForgeConfigSpec.BooleanValue JEI_ENABLED;
+    public static final ForgeConfigSpec.BooleanValue JEI_RARITY;
+    public static final ForgeConfigSpec.BooleanValue JEI_INCOMPATIBLE;
+    public static final ForgeConfigSpec.BooleanValue JEI_ITEM_TYPES;
+    public static final ForgeConfigSpec.BooleanValue JEI_SLOTS;
+    public static final ForgeConfigSpec.BooleanValue JEI_PRICE;
+    public static final ForgeConfigSpec.BooleanValue JEI_ENCHANTABILITY;
+    public static final ForgeConfigSpec.BooleanValue JEI_DESCRIPTION;
+    public static final ForgeConfigSpec.BooleanValue JEI_ID;
+
     public static final ForgeConfigSpec.IntValue ETABLE_MAX_LVL;
     public static final ForgeConfigSpec.DoubleValue RE_ENCHANT_SKIP_CHANCE;
     public static final ForgeConfigSpec.IntValue RE_ENCHANT_MAX_TIMES;
@@ -424,6 +434,20 @@ public class ECConfig {
         ENCH_COUNT_TOOLTIP_EVERYWHERE = b.comment("When enabled, the tooltip will be shown everywhere, not just in the enchanting table GUI").define("showEverywhere", false);
         ENCH_COUNT_TOOLTIP_ON_SHIFT = b.comment("When enabled, the tooltip will be shown when pressing Shift instead of requiring advanced mode (F3+H)").define("onShiftKey", false);
         b.pop();
+        b.pop();
+        b.pop();
+
+        b.comment("Mod compatibility").push("compat");
+        b.comment("Info about enchantments shown on enchanted books in Just Enough Items. Changes apply when JEI reloads (rejoining the world)").push("jei");
+        JEI_ENABLED = b.comment("Global toggle for the enchantment info JEI plugin").define("enabled", true);
+        JEI_RARITY = b.comment("Shows rarity, treasure and curse status").define("rarity", true);
+        JEI_INCOMPATIBLE = b.comment("Shows incompatible enchantments").define("incompatible", true);
+        JEI_ITEM_TYPES = b.comment("Shows the item types the enchantment can go on").define("itemTypes", true);
+        JEI_SLOTS = b.comment("Shows in which equipment slots the enchantment works").define("slots", false);
+        JEI_PRICE = b.comment("Shows the XP cost of applying it in the anvil (from a book / from an item) and the emerald price range at librarians").define("price", false);
+        JEI_ENCHANTABILITY = b.comment("Shows the enchantability range in which the enchantment lvl can be rolled").define("enchantability", true);
+        JEI_DESCRIPTION = b.comment("Shows the enchantment description, if there is a lang entry enchantment.modid.enchid.desc (for example from Enchantment Descriptions)").define("description", true);
+        JEI_ID = b.comment("Shows the enchantment id (modid:enchid)").define("id", true);
         b.pop();
         b.pop();
 

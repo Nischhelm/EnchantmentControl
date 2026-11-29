@@ -109,6 +109,12 @@ public class ItemTypeConfigProvider {
         return state.matchers.get(DefaultItemTypes.RENAMES.getOrDefault(name, name));
     }
 
+    /** Names of the item types listed for the enchantment, inverted ones with "!" */
+    public static List<String> getTypeNames(Enchantment ench, boolean forAnvil) {
+        List<ItemTypeMatcher> matchers = (forAnvil ? state.anvil : state.general).get(ench);
+        return matchers == null ? List.of() : matchers.stream().map(ItemTypeMatcher::getName).toList();
+    }
+
     // ---------------- RUNTIME ----------------
 
     /** Whether the enchantment's own applicability rules decide (where it has some) */
