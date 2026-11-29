@@ -6,6 +6,7 @@ import com.electronwill.nightconfig.toml.TomlFormat;
 import enchantmentcontrol.config.provider.IncompatibleConfigProvider;
 import enchantmentcontrol.config.provider.ItemTypeConfigProvider;
 import enchantmentcontrol.util.AnvilCostUtil;
+import enchantmentcontrol.util.UniversalRepairUtil;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 import java.util.ArrayList;
@@ -42,6 +43,10 @@ public class ECConfig {
     public static final ForgeConfigSpec.ConfigValue<UnmodifiableConfig> ITEM_TYPES_ANVIL;
 
     public static final ForgeConfigSpec.BooleanValue PRINT_LOADED;
+
+    public static final ForgeConfigSpec.ConfigValue<String> UNIVERSAL_REPAIR_ITEM;
+    public static final ForgeConfigSpec.DoubleValue UNIVERSAL_REPAIR_AMOUNT;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> UNIVERSAL_REPAIR_BLACKLIST;
 
     public static final ForgeConfigSpec.EnumValue<AnvilCostUtil.ScalingType> SCALING_TYPE;
     public static final ForgeConfigSpec.DoubleValue SCALING_FACTOR;
@@ -254,6 +259,19 @@ public class ECConfig {
         b.pop();
         b.pop();
         b.pop();
+
+        b.comment("Options for an item that can repair any repairable item in the anvil").push("universalRepair");
+        toggle(b, MixinToggle.UNIVERSAL_REPAIR, "If enabled, the given item can be used in the right anvil slot to repair any repairable item, similar to repair materials");
+        UNIVERSAL_REPAIR_ITEM = b.comment("Registry name of the universal repair item, like minecraft:nether_star").define("itemName", "minecraft:nether_star");
+        UNIVERSAL_REPAIR_AMOUNT = b.comment(
+                "How much of the max durability each universal repair item repairs. Default 0.5 = 50%",
+                "Like with repair materials, multiple items in the stack can be used at once, each costing 1 lvl (if repairing isn't set to be free)"
+        ).defineInRange("repairAmount", 0.5, 0.001, 1.0);
+        UNIVERSAL_REPAIR_BLACKLIST = b.comment(
+                "Items that can't be repaired with the universal repair item.",
+                "Entries with a colon are item ids (modid:itemname), entries without a colon are item type names as defined in itemTypes (for example SWORD or ARMOR)"
+        ).defineListAllowEmpty(List.of("itemBlacklist"), ArrayList::new, o -> o instanceof String);
+        b.pop();
         b.pop();
 
         b.comment("Debug Options").push("debug");
@@ -281,9 +299,6 @@ public class ECConfig {
         return b.comment(withRestartNote(comment)).worldRestart().define(toggle.key(), (boolean) toggle.defaultValue);
     }
 
-    private static <E extends Enum<E>> ForgeConfigSpec.EnumValue<E> toggle(ForgeConfigSpec.Builder b, MixinToggle toggle, E defaultValue, String... comment) {
-        return b.comment(withRestartNote(comment)).worldRestart().defineEnum(toggle.key(), defaultValue);
-    }
 
     private static String[] withRestartNote(String[] comment) {
         String[] out = java.util.Arrays.copyOf(comment, comment.length + 1);
@@ -294,6 +309,7 @@ public class ECConfig {
     public static void onReload() {
         IncompatibleConfigProvider.reload();
         ItemTypeConfigProvider.reload();
+        UniversalRepairUtil.reload();
     }
 
     public static Config newTable() {

@@ -104,6 +104,11 @@ public class ItemTypeConfigProvider {
         return rl != null && ForgeRegistries.ENCHANTMENTS.containsKey(rl) ? ForgeRegistries.ENCHANTMENTS.getValue(rl) : null;
     }
 
+    /** Item type by name as defined in the config, null if there is none */
+    public static ItemTypeMatcher getMatcher(String name) {
+        return state.matchers.get(DefaultItemTypes.RENAMES.getOrDefault(name, name));
+    }
+
     // ---------------- RUNTIME ----------------
 
     /** Whether the enchantment's own applicability rules decide (where it has some) */

@@ -21,7 +21,7 @@ public class EnchantmentCategoryMatcher extends ItemTypeMatcher {
     @Override
     public boolean matches(ItemTypeContext context) {
         Item item = context.getItem();
-        if (!ItemTypeConfigProvider.shouldYieldToModdedBehavior(item)) return category.canEnchant(item);
+        if (context.getEnchantment() == null || !ItemTypeConfigProvider.shouldYieldToModdedBehavior(item)) return category.canEnchant(item);
 
         // Items can pretend to be of a category without extending its classes, by overriding canApplyAtEnchantingTable and checking enchantment.category.
         // Vanilla only allows one category per enchantment, so the enchantment temporarily gets this category to ask the item
