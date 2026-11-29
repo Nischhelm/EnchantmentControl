@@ -543,6 +543,7 @@ public class ECConfig {
         MobTypeConfigProvider.reload();
     }
 
+
     public static Config newTable() {
         return TomlFormat.newConfig(LinkedHashMap::new);
     }

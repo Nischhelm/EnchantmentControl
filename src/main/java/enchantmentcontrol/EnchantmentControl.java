@@ -7,6 +7,7 @@ import enchantmentcontrol.config.EarlyConfig;
 import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoConfigReader;
 import enchantmentcontrol.config.provider.BlacklistConfigProvider;
 import enchantmentcontrol.config.provider.IncompatibleConfigProvider;
+import enchantmentcontrol.config.LangOverrides;
 import enchantmentcontrol.config.provider.ItemTypeConfigProvider;
 import enchantmentcontrol.config.provider.MobTypeConfigProvider;
 import enchantmentcontrol.config.enchantmentinfojsons.EnchantmentInfoInferrerWriter;
@@ -17,7 +18,9 @@ import enchantmentcontrol.handler.AnvilUseTooltipHandler;
 import enchantmentcontrol.handler.EnchantCountTooltipHandler;
 import enchantmentcontrol.handler.InfinityHandler;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraft.resources.ResourceLocation;
@@ -57,6 +60,8 @@ public class EnchantmentControl {
         {
             MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, AnvilUseTooltipHandler::onItemTooltip);
             MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, EnchantCountTooltipHandler::onItemTooltip);
+            // names and descriptions get read again on every resource reload (F3+T)
+            modBus.addListener((RegisterClientReloadListenersEvent event) -> event.registerReloadListener((ResourceManagerReloadListener) manager -> LangOverrides.reload()));
         }
 
         EnchantmentInfoConfigReader.read();
@@ -101,6 +106,7 @@ public class EnchantmentControl {
             ItemTypeConfigProvider.reload();
             BlacklistConfigProvider.reload();
             MobTypeConfigProvider.reload();
+            if (FMLEnvironment.dist == Dist.CLIENT) LangOverrides.writeTemplates();
 
             ECConfig.SPEC.save();
             loadingComplete = true;

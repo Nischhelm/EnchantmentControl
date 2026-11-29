@@ -41,7 +41,8 @@
   "client": [
     "anvil.AnvilScreenMixin_NoExpensive",
     "anvil.AnvilScreenMixin_NoXPCost",
-    "etable.EnchantmentScreenMixin_PreviewClue"
+    "etable.EnchantmentScreenMixin_PreviewClue",
+    "various.ClientLanguageMixin_Overrides"
   ],
   "injectors": {
     "defaultRequire": 1
