@@ -12,6 +12,7 @@
     "BaseEnchantmentMixin",
     "EnchantmentAccessor",
     "EnchantmentSubclassMixin",
+    "anvil.AnvilMenuMixin_CreativeItemCheck",
     "anvil.AnvilMenuMixin_FreeBookCombo",
     "anvil.AnvilMenuMixin_FreeRename",
     "anvil.AnvilMenuMixin_FreeRepair",
@@ -20,7 +21,8 @@
     "anvil.AnvilMenuMixin_NoXPCost",
     "anvil.AnvilMenuMixin_RepairCostScaling",
     "anvil.AnvilMenuMixin_UniversalRepair",
-    "anvil.AnvilMenuMixin_ZeroCostIfUnchanged"
+    "anvil.AnvilMenuMixin_ZeroCostIfUnchanged",
+    "anvil.EnchantCommandMixin_CreativeItemCheck"
   ],
   "client": [
     "anvil.AnvilScreenMixin_NoExpensive",

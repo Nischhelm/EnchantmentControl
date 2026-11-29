@@ -44,9 +44,22 @@ public class ECConfig {
 
     public static final ForgeConfigSpec.BooleanValue PRINT_LOADED;
 
+    public static final ForgeConfigSpec.EnumValue<CreativeOption> CREATIVE_SKIPS_ITEM_CHECK;
     public static final ForgeConfigSpec.ConfigValue<String> UNIVERSAL_REPAIR_ITEM;
     public static final ForgeConfigSpec.DoubleValue UNIVERSAL_REPAIR_AMOUNT;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> UNIVERSAL_REPAIR_BLACKLIST;
+
+    public enum CreativeOption {
+        BOTH(true, true), ANVIL(true, false), CMD(false, true), NONE(false, false);
+
+        public final boolean anvil;
+        public final boolean command;
+
+        CreativeOption(boolean anvil, boolean command) {
+            this.anvil = anvil;
+            this.command = command;
+        }
+    }
 
     public static final ForgeConfigSpec.EnumValue<AnvilCostUtil.ScalingType> SCALING_TYPE;
     public static final ForgeConfigSpec.DoubleValue SCALING_FACTOR;
@@ -142,6 +155,9 @@ public class ECConfig {
                 "  CLASS: matches items that have one of the given classes in their java inheritance hierarchy, like net.minecraft.world.item.SwordItem",
                 "  TAG: matches items with one of the given item tags"
         ).define(List.of("customTypes"), ECConfig::newTable, o -> o instanceof UnmodifiableConfig);
+        CREATIVE_SKIPS_ITEM_CHECK = toggle(b, MixinToggle.CREATIVE_SKIPS_ITEM_CHECK, CreativeOption.NONE,
+                "Whether creative mode ignores the item check (any enchantment on any item) in the ANVIL, the /enchant command (CMD), BOTH or NONE",
+                "Vanilla: ANVIL");
 
         b.comment(
                 "Whenever enchantments are checked against items to possibly apply the enchantment, the rules in here are checked, to a modifiably varying degree.",
@@ -299,6 +315,9 @@ public class ECConfig {
         return b.comment(withRestartNote(comment)).worldRestart().define(toggle.key(), (boolean) toggle.defaultValue);
     }
 
+    private static <E extends Enum<E>> ForgeConfigSpec.EnumValue<E> toggle(ForgeConfigSpec.Builder b, MixinToggle toggle, E defaultValue, String... comment) {
+        return b.comment(withRestartNote(comment)).worldRestart().defineEnum(toggle.key(), defaultValue);
+    }
 
     private static String[] withRestartNote(String[] comment) {
         String[] out = java.util.Arrays.copyOf(comment, comment.length + 1);

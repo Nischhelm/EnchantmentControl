@@ -18,7 +18,10 @@ public enum MixinToggle {
     CHANGE_SCALING(List.of("anvil", "costs", "priorWorkPenalty", "changeScaling"), false, "anvil.AnvilMenuMixin_RepairCostScaling"),
     FREE_BOOK_COMBINATION(List.of("anvil", "costs", "priorWorkPenalty", "freeBookCombination"), false, "anvil.AnvilMenuMixin_FreeBookCombo"),
     NO_INCREASE_ON_REPAIRS(List.of("anvil", "costs", "priorWorkPenalty", "noIncreaseOnRepairs"), false, "anvil.AnvilMenuMixin_NoPriceIncrease"),
-    UNIVERSAL_REPAIR(List.of("anvil", "universalRepair", "enabled"), false, "anvil.AnvilMenuMixin_UniversalRepair");
+    UNIVERSAL_REPAIR(List.of("anvil", "universalRepair", "enabled"), false, "anvil.AnvilMenuMixin_UniversalRepair"),
+    // vanilla behavior is ANVIL, every other value needs the mixins
+    CREATIVE_SKIPS_ITEM_CHECK(List.of("itemTypes", "creativeSkipsItemCheck"), "NONE", value -> !"ANVIL".equals(value),
+            "anvil.AnvilMenuMixin_CreativeItemCheck", "anvil.EnchantCommandMixin_CreativeItemCheck");
 
     public static final List<String> DISABLED_CLASSES_PATH = List.of("debug", "disabledClasses");
 
