@@ -1,6 +1,7 @@
 package enchantmentcontrol.util;
 
 import enchantmentcontrol.config.ConfigHandler;
+import enchantmentcontrol.config.folders.AdvancedConfig;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -64,6 +65,9 @@ public class AnvilCostUtil {
     }
 
     public static int getRarityMultiplier(Enchantment.Rarity rarity, boolean isBook) {
+        AdvancedConfig.RarityAnvilCost cost = ConfigHandler.advanced.rarityAnvilCosts.get(rarity.name());
+        if (cost != null)
+            return isBook && cost.halveOnBooks ? Math.max(1, cost.levelMultiplier / 2) : cost.levelMultiplier;
         switch (rarity) {
             case COMMON:
                 return 1;

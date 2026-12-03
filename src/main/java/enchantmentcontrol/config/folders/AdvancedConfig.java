@@ -26,6 +26,25 @@ public class AdvancedConfig {
     public Map<String, Integer> rarityWeights = new LinkedHashMap<>();
 
     @Config.Comment({
+            "Anvil level cost per enchantment level for each rarity, used by the anvil, the blood anvil and the JEI info.",
+            "Vanilla: COMMON = 1, UNCOMMON = 2, RARE = 4, VERY_RARE = 8, halved on books (at least 1)",
+            "Unlisted custom rarities cost like VERY_RARE",
+            "Example:",
+            "  LEGENDARY {",
+            "    I:levelMultiplier=16",
+            "    B:halveOnBooks=true",
+            "  }"
+    })
+    @Config.Name("Rarity Anvil Costs")
+    @Order(1)
+    public Map<String, RarityAnvilCost> rarityAnvilCosts = new LinkedHashMap<>();
+    public static class RarityAnvilCost {
+        public int levelMultiplier = 8;
+        public boolean halveOnBooks = true;
+        public RarityAnvilCost() {}
+    }
+
+    @Config.Comment({
             "Creature attributes are used to know when to increase dmg on Smite/BoA or custom versions of them.",
             "Define custom creature attributes and how to match them to entities.",
             "Available types: ",
@@ -39,7 +58,7 @@ public class AdvancedConfig {
             "Note: this can also add mobs to existing creature attributes like UNDEAD, ARTHROPOD, ILLAGER"
     })
     @Config.Name("Creature Attributes")
-    @Order(1)
+    @Order(2)
     public Map<String, CustomCreatureAttribute> creatureAttributes = new LinkedHashMap<>();
     public static class CustomCreatureAttribute {
         public EnumMatcherType type = EnumMatcherType.EXACT;
@@ -54,6 +73,6 @@ public class AdvancedConfig {
     })
     @Config.Name("Print Item Type Blacklists")
     @Config.RequiresMcRestart
-    @Order(2)
+    @Order(3)
     public boolean printItemTypeBlacklists = false;
 }
