@@ -69,7 +69,7 @@ public class EnchTableConfig {
         })
         @Config.Name("(MixinToggle) Allow Re-Enchant")
         @Config.RequiresMcRestart
-        @MixinConfig.MixinToggle(mixinJson = "mixins.enchantmentcontrol.vanilla.etablereenchant.json", defaultValue = false)
+        @MixinConfig.MixinToggle(mixinJson = "mixins.enchantmentcontrol.vanilla.etablereenchant.json", defaultValue = true)
         @MixinConfig.CompatHandling(modid = "apotheosis", desired = false, warnIngame = false, reason = "Incompatible with Apotheosis")
         @Order(0)
         public boolean allowReEnchant = true;
