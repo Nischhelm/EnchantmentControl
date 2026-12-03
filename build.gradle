@@ -5,11 +5,11 @@ plugins {
     id 'org.spongepowered.mixin' version '0.7.+'
 }
 
-version = mod_version
+version = minecraft_version + "-" + mod_version
 group = mod_group_id
 
 base {
-    archivesName = mod_id
+    archivesName = mod_name
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
@@ -95,6 +95,7 @@ tasks.named('jar', Jar).configure {
         ])
     }
     finalizedBy 'reobfJar'
+    archiveClassifier.set("thin")
 }
 
 reobf {
@@ -102,6 +103,7 @@ reobf {
 }
 tasks.named('jarJar').configure {
     finalizedBy 'reobfJarJar'
+    archiveClassifier.set("")
 }
 
 tasks.withType(JavaCompile).configureEach {
