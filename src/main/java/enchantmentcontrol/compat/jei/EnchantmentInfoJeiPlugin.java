@@ -122,7 +122,7 @@ public class EnchantmentInfoJeiPlugin implements IModPlugin {
         if (ConfigHandler.compat.jei.jeiEnchantabilityInfo) {
             int minEnch = enchantment.getMinEnchantability(lvl);
             int maxEnchActual = enchantment.getMaxEnchantability(lvl);
-            int maxEnch = lvl >= enchantment.getMaxLevel() ? maxEnchActual : enchantment.getMinEnchantability(lvl + 1) - 1;
+            int maxEnch = lvl >= enchantment.getMaxLevel() ? maxEnchActual : Math.min(maxEnchActual, enchantment.getMinEnchantability(lvl + 1) - 1);
             if(maxEnch >= minEnch) {
                 if(maxEnch != maxEnchActual)
                     desc.add(I18n.format("jei.enchantmentcontrol.enchantability.desc", enchantment.getMinEnchantability(lvl), maxEnch, maxEnchActual));
