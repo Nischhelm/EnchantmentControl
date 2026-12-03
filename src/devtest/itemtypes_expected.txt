@@ -1,0 +1,329 @@
+Cells: anvil (canApply) / enchanting table (canApplyAtEnchantingTable). Y = applicable, - = not, LOOP = StackOverflowError
+Enchantment classes:
+  minecraft:knockback = net.minecraft.enchantment.EnchantmentKnockback
+  minecraft:sharpness = net.minecraft.enchantment.EnchantmentDamage
+  minecraft:efficiency = net.minecraft.enchantment.EnchantmentDigging
+  minecraft:unbreaking = net.minecraft.enchantment.EnchantmentDurability
+  ectest:table_only_diamond_sword = enchantmentcontrol.devtest.TestContent$TableOnlyDiamondSword
+  ectest:table_pickaxe_or_super = enchantmentcontrol.devtest.TestContent$TablePickaxeOrSuper
+  ectest:table_calls_canapply_pickaxe = enchantmentcontrol.devtest.TestContent$TableCallsCanApply
+  ectest:canapply_calls_table_or_stick = enchantmentcontrol.devtest.TestContent$CanApplyCallsTable
+
+baseline
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/-              -/-              -/-              -/-              Y/Y              
+  minecraft:efficiency                  Y/Y              -/-              -/-              Y/-              -/-              Y/Y              
+  minecraft:unbreaking                  Y/Y              Y/-              Y/-              Y/-              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              -/-              Y/Y              -/-              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              Y/-              Y/Y              
+
+item types section disabled
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/-              -/-              -/-              -/-              Y/Y              
+  minecraft:efficiency                  -/-              Y/Y              Y/Y              Y/-              -/-              -/-              
+  minecraft:unbreaking                  Y/Y              Y/Y              Y/Y              Y/Y              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              -/-              Y/Y              -/-              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              Y/-              Y/Y              
+
+general section disabled
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/-              -/-              -/-              -/-              Y/Y              
+  minecraft:efficiency                  -/-              Y/Y              Y/Y              Y/-              -/-              -/-              
+  minecraft:unbreaking                  Y/Y              Y/Y              Y/Y              Y/Y              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              -/-              Y/Y              -/-              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              Y/-              Y/Y              
+
+anvil section disabled
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/-              -/-              -/-              -/-              Y/Y              
+  minecraft:efficiency                  Y/Y              -/-              -/-              Y/-              -/-              Y/Y              
+  minecraft:unbreaking                  Y/Y              Y/-              Y/-              Y/-              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              -/-              Y/Y              -/-              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              Y/-              Y/Y              
+
+general: SWORD + TOOL
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              Y/Y              Y/Y              -/-              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/Y              Y/Y              -/-              -/-              Y/Y              
+  minecraft:efficiency                  Y/Y              Y/Y              Y/Y              Y/-              -/-              Y/Y              
+  minecraft:unbreaking                  Y/Y              Y/Y              Y/Y              Y/-              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              Y/Y              Y/Y              -/-              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              Y/Y              Y/Y              -/-              Y/-              Y/Y              
+
+general: ANY
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              Y/Y              Y/Y              Y/Y              Y/Y              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/Y              Y/Y              Y/Y              Y/Y              Y/Y              
+  minecraft:efficiency                  Y/Y              Y/Y              Y/Y              Y/Y              Y/Y              Y/Y              
+  minecraft:unbreaking                  Y/Y              Y/Y              Y/Y              Y/Y              Y/Y              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              Y/Y              Y/Y              Y/Y              Y/Y              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              Y/Y              Y/Y              Y/Y              Y/Y              Y/Y              
+
+general: nothing
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   -/-              -/-              -/-              -/-              -/-              -/-              
+  minecraft:sharpness                   -/-              Y/-              -/-              -/-              -/-              -/-              
+  minecraft:efficiency                  -/-              -/-              -/-              Y/-              -/-              -/-              
+  minecraft:unbreaking                  Y/-              Y/-              Y/-              Y/-              -/-              Y/-              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  -/-              -/-              -/-              -/-              Y/-              -/-              
+
+general: per enchantment
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/-              -/-              -/-              -/-              Y/Y              
+  minecraft:efficiency                  -/-              Y/Y              Y/Y              Y/-              -/-              -/-              
+  minecraft:unbreaking                  Y/Y              Y/Y              Y/Y              Y/Y              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              Y/Y              Y/Y              Y/Y              Y/Y              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              Y/Y              Y/Y              Y/Y              Y/Y              Y/Y              
+
+anvil: TOOL
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              Y/-              Y/-              -/-              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/-              Y/-              -/-              -/-              Y/Y              
+  minecraft:efficiency                  Y/Y              Y/-              Y/-              Y/-              -/-              Y/Y              
+  minecraft:unbreaking                  Y/Y              Y/-              Y/-              Y/-              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              Y/-              Y/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              Y/-              Y/Y              -/-              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              Y/-              Y/Y              
+
+general: SWORD + !TOOL
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:efficiency                  Y/Y              -/-              -/-              Y/-              -/-              Y/Y              
+  minecraft:unbreaking                  Y/Y              -/-              -/-              Y/-              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              -/-              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              Y/-              Y/Y              
+
+general: SWORD + !TOOL, anvil: TOOL
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              Y/-              Y/-              -/-              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/-              Y/-              -/-              -/-              Y/Y              
+  minecraft:efficiency                  Y/Y              Y/-              Y/-              Y/-              -/-              Y/Y              
+  minecraft:unbreaking                  Y/Y              Y/-              Y/-              Y/-              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              Y/-              Y/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              Y/-              Y/-              -/-              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/-              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              Y/-              Y/Y              
+
+general: ANY, anvil: !SWORD
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   -/Y              Y/Y              Y/Y              Y/Y              Y/Y              -/Y              
+  minecraft:sharpness                   -/Y              Y/Y              Y/Y              Y/Y              Y/Y              -/Y              
+  minecraft:efficiency                  -/Y              Y/Y              Y/Y              Y/Y              Y/Y              -/Y              
+  minecraft:unbreaking                  -/Y              Y/Y              Y/Y              Y/Y              Y/Y              -/Y              
+  ectest:table_only_diamond_sword       -/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         -/Y              Y/Y              Y/Y              Y/Y              Y/Y              -/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  -/Y              Y/Y              Y/Y              Y/Y              Y/Y              -/Y              
+
+general: modded enchantment behaviors off
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/-              -/-              -/-              -/-              Y/Y              
+  minecraft:efficiency                  Y/Y              -/-              -/-              Y/-              -/-              Y/Y              
+  minecraft:unbreaking                  Y/Y              Y/-              Y/-              Y/-              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  ectest:table_pickaxe_or_super         Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/Y              -/-              Y/-              -/-              -/-              -/Y              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              Y/-              Y/Y              
+
+anvil: modded enchantment behaviors off
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:efficiency                  Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:unbreaking                  Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              -/-              Y/Y              -/-              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+
+both: modded enchantment behaviors off
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:efficiency                  Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:unbreaking                  Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  ectest:table_pickaxe_or_super         Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+
+general: modded behavior blacklist
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/-              -/-              -/-              -/-              Y/Y              
+  minecraft:efficiency                  Y/Y              -/-              -/-              Y/-              -/-              Y/Y              
+  minecraft:unbreaking                  Y/Y              Y/-              Y/-              Y/-              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  ectest:table_pickaxe_or_super         Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/Y              -/-              Y/-              -/-              -/-              -/Y              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              Y/-              Y/Y              
+
+general: modded behaviors off + whitelist
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/-              -/-              -/-              -/-              Y/Y              
+  minecraft:efficiency                  Y/Y              -/-              -/-              Y/-              -/-              Y/Y              
+  minecraft:unbreaking                  Y/Y              Y/-              Y/-              Y/-              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/Y              -/-              Y/-              -/-              -/-              -/Y              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              Y/-              Y/Y              
+
+anvil: modded behavior blacklist
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:efficiency                  Y/Y              -/-              -/-              Y/-              -/-              Y/Y              
+  minecraft:unbreaking                  Y/Y              Y/-              Y/-              Y/-              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              -/-              Y/Y              -/-              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+
+anvil: modded behaviors off + whitelist
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/-              -/-              -/-              -/-              Y/Y              
+  minecraft:efficiency                  Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:unbreaking                  Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              -/-              Y/Y              -/-              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              -/-              Y/Y              
+
+anvil: modded behaviors off, general: SWORD + TOOL
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              Y/Y              Y/Y              -/-              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/Y              Y/Y              -/-              -/-              Y/Y              
+  minecraft:efficiency                  Y/Y              Y/Y              Y/Y              -/-              -/-              Y/Y              
+  minecraft:unbreaking                  Y/Y              Y/Y              Y/Y              -/-              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              Y/Y              Y/Y              -/-              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              Y/Y              Y/Y              -/-              -/-              Y/Y              
+
+modded item behaviors off
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              -/-              -/-              -/-              -/-              -/-              
+  minecraft:sharpness                   Y/Y              Y/-              -/-              -/-              -/-              -/-              
+  minecraft:efficiency                  Y/Y              -/-              -/-              Y/-              -/-              -/-              
+  minecraft:unbreaking                  Y/Y              Y/-              Y/-              Y/-              -/-              Y/-              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              Y/-              -/-              
+
+modded item behavior blacklist
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              -/-              -/-              -/-              -/-              -/-              
+  minecraft:sharpness                   Y/Y              Y/-              -/-              -/-              -/-              -/-              
+  minecraft:efficiency                  Y/Y              -/-              -/-              Y/-              -/-              -/-              
+  minecraft:unbreaking                  Y/Y              Y/-              Y/-              Y/-              -/-              Y/-              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              Y/-              -/-              
+
+custom EXACT type in general
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              -/-              -/-              -/-              Y/Y              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/-              -/-              -/-              Y/Y              Y/Y              
+  minecraft:efficiency                  Y/Y              -/-              -/-              Y/-              Y/Y              Y/Y              
+  minecraft:unbreaking                  Y/Y              Y/-              Y/-              Y/-              Y/Y              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              -/-              Y/Y              -/-              Y/Y              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              Y/Y              Y/Y              
+
+custom MODID type in general
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   -/-              -/-              -/-              -/-              -/-              Y/Y              
+  minecraft:sharpness                   -/-              Y/-              -/-              -/-              -/-              Y/Y              
+  minecraft:efficiency                  -/-              -/-              -/-              Y/-              -/-              Y/Y              
+  minecraft:unbreaking                  Y/-              Y/-              Y/-              Y/-              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         -/-              -/-              Y/Y              -/-              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  -/-              -/-              -/-              -/-              Y/-              Y/Y              
+
+custom CLASS type in anvil
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              Y/-              Y/-              -/-              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/-              Y/-              -/-              -/-              Y/Y              
+  minecraft:efficiency                  Y/Y              Y/-              Y/-              Y/-              -/-              Y/Y              
+  minecraft:unbreaking                  Y/Y              Y/-              Y/-              Y/-              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              Y/-              Y/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              Y/-              Y/Y              -/-              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              Y/-              Y/Y              
+
+custom REGEX type in general
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              Y/Y              Y/Y              -/-              -/-              -/-              
+  minecraft:sharpness                   Y/Y              Y/Y              Y/Y              -/-              -/-              -/-              
+  minecraft:efficiency                  Y/Y              Y/Y              Y/Y              Y/-              -/-              -/-              
+  minecraft:unbreaking                  Y/Y              Y/Y              Y/Y              Y/-              -/-              Y/-              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              Y/Y              Y/Y              -/-              -/-              -/-              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              Y/Y              Y/Y              -/-              Y/-              -/-              
+
+general: ANY + inverted custom type
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              Y/Y              Y/Y              Y/Y              -/-              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/Y              Y/Y              Y/Y              -/-              Y/Y              
+  minecraft:efficiency                  Y/Y              Y/Y              Y/Y              Y/Y              -/-              Y/Y              
+  minecraft:unbreaking                  Y/Y              Y/Y              Y/Y              Y/Y              -/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              Y/Y              Y/Y              Y/Y              -/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              Y/Y              Y/Y              Y/Y              -/-              Y/Y              
+
+general: ANY, anvil: inverted custom type
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              Y/Y              Y/Y              Y/Y              -/Y              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/Y              Y/Y              Y/Y              -/Y              Y/Y              
+  minecraft:efficiency                  Y/Y              Y/Y              Y/Y              Y/Y              -/Y              Y/Y              
+  minecraft:unbreaking                  Y/Y              Y/Y              Y/Y              Y/Y              -/Y              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              -/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              Y/Y              Y/Y              Y/Y              -/Y              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              Y/Y              Y/Y              Y/Y              -/Y              Y/Y              
+
+general: !STICKS, anvil: STICKS
+                                        diamond_sword    diamond_axe      diamond_pickaxe  shears           stick            fake_sword       
+  minecraft:knockback                   Y/Y              -/-              -/-              -/-              Y/-              Y/Y              
+  minecraft:sharpness                   Y/Y              Y/-              -/-              -/-              Y/-              Y/Y              
+  minecraft:efficiency                  Y/Y              -/-              -/-              Y/-              Y/-              Y/Y              
+  minecraft:unbreaking                  Y/Y              Y/-              Y/-              Y/-              Y/-              Y/Y              
+  ectest:table_only_diamond_sword       Y/Y              -/-              -/-              -/-              Y/-              -/-              
+  ectest:table_pickaxe_or_super         Y/Y              -/-              Y/Y              -/-              Y/-              Y/Y              
+  ectest:table_calls_canapply_pickaxe   -/-              -/-              Y/Y              -/-              -/-              -/-              
+  ectest:canapply_calls_table_or_stick  Y/Y              -/-              -/-              -/-              Y/-              Y/Y              

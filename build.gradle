@@ -44,7 +44,23 @@ minecraft {
 
             property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
             property 'forge.logging.console.level', 'debug'
+
+            // ./gradlew runServer -PdevTest runs the tests in src/devtest instead of a normal server
+            if (project.hasProperty('devTest') || project.hasProperty('updateExpected')) {
+                args 'nogui'
+                property 'java.awt.headless', 'true'
+                property 'ectest.run', 'true'
+                property 'ectest.expected', file('src/devtest/itemtypes_expected.txt').absolutePath
+                if (project.hasProperty('updateExpected')) property 'ectest.update', 'true'
+            }
         }
+    }
+}
+
+// Dev-only test mod, on the dev runtime classpath but never in the jar. Only does something with -PdevTest
+sourceSets {
+    devtest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
     }
 }
 
@@ -81,6 +97,8 @@ dependencies {
     compileOnly fg.deobf("curse.maven:anvil-patch-evil-1117567:5793369")
     implementation fg.deobf("curse.maven:mixinbooter2fermiumbooter-1269321:7254773")
     implementation fg.deobf("curse.maven:expanded-events-1396395:9470006")
+
+    runtimeOnly sourceSets.devtest.output
 
     compileOnly fg.deobf("CraftTweaker2:CraftTweaker2-${crafttweaker_version}")
     compileOnly fg.deobf("CraftTweaker2:ZenScript:${zs_version}")
