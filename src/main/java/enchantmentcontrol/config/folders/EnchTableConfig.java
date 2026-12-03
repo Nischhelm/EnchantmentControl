@@ -88,7 +88,7 @@ public class EnchTableConfig {
         @Config.Comment({
                 "How often items can be (re-) enchanted with the enchanting table.",
                 "NOTE: items enchanted through other means (loot etc) will start at 0 uses just like unenchanted crafted items",
-                "Set to 0 to not allow anything to be enchanted",
+                "Set to 0 to not allow re-enchanting at all",
                 "Set to 1 to allow re-enchanting pre-enchanted loot once",
                 "Requires \"(MixinToggle) Allow Re-Enchant\""
         })

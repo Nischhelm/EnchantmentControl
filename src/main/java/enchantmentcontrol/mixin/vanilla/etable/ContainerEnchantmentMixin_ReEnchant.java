@@ -30,7 +30,7 @@ public abstract class ContainerEnchantmentMixin_ReEnchant {
         if(!stack.getItem().isEnchantable(stack)) return false; //counters stack.isItemEnchantable
         //Not just isItemEnchanted, some items count as unenchanted for isItemEnchantable despite having enchants
         if(!ReEnchantUtil.hasEnchants(stack)) return original;
-        return (ConfigHandler.etable.reEnchant.maxTimes <= 0 || ReEnchantUtil.getEnchantCount(stack) < ConfigHandler.etable.reEnchant.maxTimes) && (ConfigHandler.etable.reEnchant.allowAlreadyAnviled || (stack.getRepairCost() <= 0 && !AnvilCostUtil.hasAnvilCount(stack)));
+        return ReEnchantUtil.getEnchantCount(stack) < ConfigHandler.etable.reEnchant.maxTimes && (ConfigHandler.etable.reEnchant.allowAlreadyAnviled || (stack.getRepairCost() <= 0 && !AnvilCostUtil.hasAnvilCount(stack)));
     }
 
     @WrapOperation(
