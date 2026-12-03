@@ -26,12 +26,16 @@ public class EnumEnchantmentTypeMatcher extends ItemTypeMatcher {
 
         // The main issue why we cant use the normal system is that vanilla only allows one type per enchant
         if (ItemTypeConfigProvider.shouldYieldToModdedBehavior(item)) {
-            EnumEnchantmentType tmpType = ench.type;
-            ench.type = this.type;
-            boolean doesMatch = item.canApplyAtEnchantingTable(context.getStack(), ench);
-            ench.type = tmpType;
-
-            return doesMatch;
+            // client and server thread can both get here in singleplayer
+            synchronized (ench) {
+                EnumEnchantmentType tmpType = ench.type;
+                ench.type = this.type;
+                try {
+                    return item.canApplyAtEnchantingTable(context.getStack(), ench);
+                } finally {
+                    ench.type = tmpType;
+                }
+            }
         } else return type.canEnchantItem(item);
     }
 }
