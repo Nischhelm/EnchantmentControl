@@ -66,7 +66,7 @@ public class BloodAnvilConfig {
     public boolean allowMutuallyExclusiveTarget = false;
 
     @Config.Comment({
-            "If enabled, will not check for whether the moved enchants can actually go on the target item.",
+            "If enabled, will not check for whether the moved enchants can actually go on the target item. Books can always receive any enchantment.",
             "Note: Enabling this will allow all kinds of unintended item x enchantment combinations of which most will not do anything. Handle with care"
     })
     @Config.Name("Allow unapplicable")

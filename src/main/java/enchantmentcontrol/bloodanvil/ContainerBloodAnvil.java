@@ -66,9 +66,9 @@ public class ContainerBloodAnvil extends Container {
                 if (!player.capabilities.isCreativeMode)
                     player.addExperienceLevel(-ContainerBloodAnvil.this.maximumCost);
 
-                //Clear input 1&2
+                //Clear input 1, use up one of input 2
                 ContainerBloodAnvil.this.inputSlots.setInventorySlotContents(0, ItemStack.EMPTY);
-                ContainerBloodAnvil.this.inputSlots.setInventorySlotContents(1, ItemStack.EMPTY);
+                ContainerBloodAnvil.this.inputSlots.decrStackSize(1, 1);
 
                 //Reset cost
                 ContainerBloodAnvil.this.maximumCost = 0;
@@ -141,8 +141,8 @@ public class ContainerBloodAnvil extends Container {
             Enchantment enchantment = entry.getKey();
             int level = entry.getValue();
 
-            // can this enchant go on this item
-            if (!ConfigHandler.anvil.bloodAnvil.allowUnapplicable && !enchantment.canApply(rightInput)) continue;
+            // can this enchant go on this item, books can hold any enchantment
+            if (!isBook && !ConfigHandler.anvil.bloodAnvil.allowUnapplicable && !enchantment.canApply(rightInput)) continue;
 
             if (!ConfigHandler.anvil.bloodAnvil.allowMutuallyExclusiveTarget) {
                 // is the currently moved enchant incompatible with any of the targets existing enchants ?
@@ -174,7 +174,14 @@ public class ContainerBloodAnvil extends Container {
         // if we don't move any enchants we shouldn't be allowed to do the move at all
         if (!changed) return;
 
-        ItemStack outStack = rightInput.copy();
+        ItemStack outStack;
+        if (rightInput.getItem() == Items.BOOK) {
+            outStack = new ItemStack(Items.ENCHANTED_BOOK);
+            if (rightInput.hasTagCompound()) outStack.setTagCompound(rightInput.getTagCompound().copy());
+        } else {
+            outStack = rightInput.copy();
+            outStack.setCount(1);
+        }
         EnchantmentHelper.setEnchantments(enchsOut, outStack);
 
         // Move anvil use cost + counts
