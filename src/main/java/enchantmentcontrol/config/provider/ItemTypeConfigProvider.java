@@ -312,11 +312,15 @@ public class ItemTypeConfigProvider {
                 byName.computeIfAbsent("ARMOR", k -> new HashSet<>()).add(entry.getKey());
             }
             //Both PICKAXE and SHOVEL -> only TOOL
+            boolean isTool = entry.getValue().contains("TOOL");
             if(entry.getValue().contains("PICKAXE") && entry.getValue().contains("SHOVEL")){
-                byName.get("PICKAXE").remove(entry.getKey());
-                byName.get("SHOVEL").remove(entry.getKey());
                 byName.computeIfAbsent("TOOL", k -> new HashSet<>()).add(entry.getKey());
+                isTool = true;
             }
+            //TOOL covers AXE, PICKAXE and SHOVEL
+            if(isTool)
+                for(String tool : Arrays.asList("AXE", "PICKAXE", "SHOVEL"))
+                    if(byName.containsKey(tool)) byName.get(tool).remove(entry.getKey());
             //DIGGER is TOOL
 //            if(entry.getValue().contains("DIGGER")){
 //                byName.get("DIGGER").remove(entry.getKey());
