@@ -76,9 +76,13 @@ public class EnchantmentHooks {
         cir.setReturnValue(thisEnch != otherEnch && IncompatibleConfigProvider.areCompatible(thisEnch, otherEnch));
     }
 
+    private static final ThreadLocal<Boolean> IN_ANVIL_FALLBACK = ThreadLocal.withInitial(() -> false);
+
     //used by vanilla canApply, named like this to be more clear
     public static void canApplyAtAnvil(Enchantment ench, ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
         if (ConfigHandler.dev.printTypes || !EnchantmentControl.loadingComplete) return;
+        // canApplyAtEnchantingTable of some enchantments calls canApply, which would loop back here
+        if (IN_ANVIL_FALLBACK.get()) return;
         if (!ConfigHandler.itemTypes.enable) return;
         if (ItemTypeConfigProvider.isDenied(ench, stack, true)) {
             cir.setReturnValue(false);
@@ -88,7 +92,16 @@ public class EnchantmentHooks {
         if (!ConfigHandler.itemTypes.anvil.enable) return;
 
         // return canItemApply || canApplyAtEnchantingTable, skipping overriding anvil behavior, so NOT running canApplyAtAnvilBase
-        cir.setReturnValue(ItemTypeConfigProvider.canItemApply(ench, stack, true) || ench.canApplyAtEnchantingTable(stack));
+        if (ItemTypeConfigProvider.canItemApply(ench, stack, true)) {
+            cir.setReturnValue(true);
+            return;
+        }
+        IN_ANVIL_FALLBACK.set(true);
+        try {
+            cir.setReturnValue(ench.canApplyAtEnchantingTable(stack));
+        } finally {
+            IN_ANVIL_FALLBACK.set(false);
+        }
     }
 
     //base Enchantment class: never yields to modded behavior
