@@ -35,21 +35,30 @@ public class ReEnchantUtil {
     }
 
     /**
+     * Also covers items that don't store their enchants in the usual nbt tag, but still return them in EnchantmentHelper.getEnchantments (for example LycanitesTweaks equipment parts)
+     */
+    public static boolean hasEnchants(ItemStack stack) {
+        return stack.isItemEnchanted() || !EnchantmentHelper.getEnchantments(stack).isEmpty();
+    }
+
+    /**
      * Filters rolled enchants for an already enchanted stack
      * and removes enchants incompatible with the existing ones / enchants the stack already has.
      * Exception: If "Combine Existing" is enabled and allowed, existing enchants are instead kept at the level they will have after combining.
      */
     public static List<EnchantmentData> reenchantIfPossible(List<EnchantmentData> rolledEnchants, ItemStack stack, boolean allowCombine) {
-        if(!stack.isItemEnchanted()) return rolledEnchants;
-        boolean combine = allowCombine && ConfigHandler.etable.reEnchant.combineExisting;
         Map<Enchantment, Integer> existing = EnchantmentHelper.getEnchantments(stack);
+        if(existing.isEmpty()) return rolledEnchants;
+        boolean combine = allowCombine && ConfigHandler.etable.reEnchant.combineExisting;
         List<EnchantmentData> list = new ArrayList<>();
         NBTTagList tagList = stack.getEnchantmentTagList();
         for(EnchantmentData data : rolledEnchants) {
             if(existing.containsKey(data.enchantment)) {
                 if(!combine) continue;
                 //Read from the first matching entry (the one that gets combined), the map would give the last one if there are duplicates
-                int existingLvl = findExistingEntry(tagList, data.enchantment).getShort("lvl");
+                //No entry if the item stores its enchants elsewhere
+                NBTTagCompound entry = findExistingEntry(tagList, data.enchantment);
+                int existingLvl = entry != null ? entry.getShort("lvl") : existing.get(data.enchantment);
                 //Anvil logic (capped at max lvl), dropped if it wouldn't raise the existing lvl (lower roll, or already at/above max)
                 int combinedLvl = Math.max(existingLvl, data.enchantmentLevel) + (existingLvl == data.enchantmentLevel ? 1 : 0);
                 combinedLvl = Math.min(combinedLvl, data.enchantment.getMaxLevel());

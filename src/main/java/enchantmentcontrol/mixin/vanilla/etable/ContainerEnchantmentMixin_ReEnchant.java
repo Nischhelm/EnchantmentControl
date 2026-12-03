@@ -27,12 +27,10 @@ public abstract class ContainerEnchantmentMixin_ReEnchant {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;isItemEnchantable()Z")
     )
     private boolean ec_allowReEnchanting(boolean original, @Local ItemStack stack) {
-        if(original) return true;
         if(!stack.getItem().isEnchantable(stack)) return false; //counters stack.isItemEnchantable
-        if(stack.isItemEnchanted()) { //allows isEnchanted too
-            return (ConfigHandler.etable.reEnchant.maxTimes <= 0 || ReEnchantUtil.getEnchantCount(stack) < ConfigHandler.etable.reEnchant.maxTimes) && (ConfigHandler.etable.reEnchant.allowAlreadyAnviled || (stack.getRepairCost() <= 0 && !AnvilCostUtil.hasAnvilCount(stack)));
-        } else
-            return false;
+        //Not just isItemEnchanted, some items count as unenchanted for isItemEnchantable despite having enchants
+        if(!ReEnchantUtil.hasEnchants(stack)) return original;
+        return (ConfigHandler.etable.reEnchant.maxTimes <= 0 || ReEnchantUtil.getEnchantCount(stack) < ConfigHandler.etable.reEnchant.maxTimes) && (ConfigHandler.etable.reEnchant.allowAlreadyAnviled || (stack.getRepairCost() <= 0 && !AnvilCostUtil.hasAnvilCount(stack)));
     }
 
     @WrapOperation(

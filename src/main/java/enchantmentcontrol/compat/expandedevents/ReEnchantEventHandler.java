@@ -19,7 +19,7 @@ public class ReEnchantEventHandler {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onGenerateEnchantmentList(GenerateEnchantmentListEvent event) {
         ItemStack stack = event.getStack();
-        if(!stack.isItemEnchanted()) return;
+        if(!ReEnchantUtil.hasEnchants(stack)) return;
 
         List<EnchantmentData> filtered = ReEnchantUtil.reenchantIfPossible(event.getEnchantments(), stack, true);
         List<EnchantmentData> enchants = event.getModifiableEnchantments();
