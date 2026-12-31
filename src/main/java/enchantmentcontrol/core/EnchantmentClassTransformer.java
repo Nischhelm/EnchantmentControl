@@ -20,17 +20,30 @@ public class EnchantmentClassTransformer extends AbstractClassTransformer implem
     @SuppressWarnings("deprecation")
     private static final ClassUtil REMAPPING_CLASS_UTIL = ReflectionHelper.getPrivateValue(BetterConfigClassTransformer.class, null, "REMAPPING_CLASS_UTIL");
 
+    private static final String ENCHANTMENT_CLASS_NAME = "net/minecraft/enchantment/Enchantment";
+
+    /**
+     * Whether the class is or extends Enchantment
+     * This runs for every loaded class, so the super class is read from the already available bytes, as looking up class files is slow
+     */
+    private static boolean isEnchantment(String name, byte[] basicClass) {
+        if (name.replace('.', '/').equals(ENCHANTMENT_CLASS_NAME)) return true;
+
+        String superName = new ClassReader(basicClass).getSuperName();
+        if (superName == null || superName.equals("java/lang/Object")) return false;
+
+        try {
+            return REMAPPING_CLASS_UTIL.findInClassHierarchy(superName, ENCHANTMENT_CLASS_NAME::equals) != null;
+        } catch (MissingResourceException e) {
+            return false; // Exception happens for Optional.Interface for example
+        }
+    }
+
     @Override
     protected byte[] transformOrNull(String obfName, String name, byte[] basicClass) {
         if (basicClass == null) return null;
 
-        // check if class is or extends Enchantment
-        try{
-            if (REMAPPING_CLASS_UTIL.findInClassHierarchy(name.replace('.', '/'), "net/minecraft/enchantment/Enchantment"::equals) == null)
-                return null;
-        } catch (MissingResourceException e) {
-            return null; // Exception happens for Optional.Interface for example
-        }
+        if (!isEnchantment(name, basicClass)) return null;
 
         if (ConfigHandler.debug.disabledClasses.contains(name)) return null;
 
